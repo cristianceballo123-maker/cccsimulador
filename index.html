@@ -1,0 +1,3628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0057B8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CCCSimulador">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>CCCSimulador - Asistente Técnico</title>
+
+<style>
+/* ============================================================
+   CCCSimulador v3.0 - Estilos
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --epm-blue: #0057B8;
+    --epm-dark: #003d7a;
+    --epm-green: #00a651;
+    --epm-red: #e53e3e;
+    --epm-yellow: #f59e0b;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e1;
+    --gray-500: #64748b;
+    --gray-700: #334155;
+    --gray-900: #0f172a;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-900);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 70px;
+}
+
+/* ===== HEADER ===== */
+.header {
+    background: linear-gradient(135deg, var(--epm-blue), var(--epm-dark));
+    color: white;
+    padding: 14px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-logo .icon {
+    font-size: 24px;
+    background: rgba(255,255,255,0.15);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-logo h1 {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.header-logo .subtitle {
+    font-size: 11px;
+    opacity: 0.85;
+    display: block;
+}
+
+.header-right {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-header {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    font-size: 18px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-header:active {
+    background: rgba(255,255,255,0.3);
+    transform: scale(0.95);
+}
+
+/* ===== MAIN ===== */
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.pantalla {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.pantalla.activa {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== BIENVENIDA ===== */
+.bienvenida {
+    background: white;
+    border-radius: 14px;
+    padding: 20px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    text-align: center;
+}
+
+.bienvenida h2 {
+    color: var(--gray-900);
+    font-size: 18px;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.bienvenida p {
+    color: var(--gray-500);
+    font-size: 14px;
+}
+
+/* ===== GRID DE MARCAS ===== */
+.marca-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.marca-card {
+    background: white;
+    border: 2px solid var(--gray-200);
+    border-radius: 14px;
+    padding: 16px 12px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: 0.2s;
+    position: relative;
+    min-height: 100px;
+}
+
+.marca-card:active {
+    transform: scale(0.97);
+    border-color: var(--epm-blue);
+}
+
+.marca-icon {
+    font-size: 24px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.marca-card h3 {
+    font-size: 14px;
+    color: var(--gray-900);
+    margin-bottom: 2px;
+    font-weight: 700;
+}
+
+.marca-card p {
+    font-size: 11px;
+    color: var(--gray-500);
+}
+
+.badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.badge-recomendado {
+    background: var(--epm-green);
+    color: white;
+}
+
+.badge-nuevo {
+    background: var(--epm-yellow);
+    color: var(--gray-900);
+}
+
+/* ===== BOTONES ===== */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin: 8px 0;
+    background: var(--epm-blue);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.2s;
+    text-align: center;
+}
+
+.btn:active {
+    transform: scale(0.97);
+    background: var(--epm-dark);
+}
+
+.btn-volver {
+    display: inline-block;
+    width: auto;
+    padding: 8px 16px;
+    margin-bottom: 12px;
+    background: var(--gray-200);
+    color: var(--gray-700);
+    font-size: 13px;
+    border-radius: 20px;
+}
+
+.btn-tecnologia {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 16px;
+    background: white;
+    color: var(--gray-900);
+    border: 2px solid var(--gray-200);
+    text-align: left;
+    margin: 8px 0;
+}
+
+.btn-tecnologia .icono {
+    font-size: 28px;
+}
+
+.btn-tecnologia .texto {
+    flex: 1;
+}
+
+.btn-tecnologia strong {
+    display: block;
+    font-size: 16px;
+    color: var(--epm-blue);
+}
+
+.btn-tecnologia small {
+    font-size: 12px;
+    color: var(--gray-500);
+}
+
+.btn-tecnologia:active {
+    border-color: var(--epm-blue);
+    background: var(--gray-50);
+}
+
+.opciones-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.opciones-menu {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.btn-menu {
+    background: white;
+    color: var(--gray-900);
+    border: 2px solid var(--gray-200);
+    text-align: left;
+    padding: 14px 18px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-menu:active {
+    border-color: var(--epm-blue);
+    background: var(--gray-50);
+}
+
+.btn-success {
+    background: var(--epm-green);
+}
+
+.btn-success:active {
+    background: #008f44;
+}
+
+.btn-danger {
+    background: var(--epm-red);
+}
+
+.btn-danger:active {
+    background: #c53030;
+}
+
+/* ===== ACCESO RÁPIDO ===== */
+.acceso-rapido {
+    background: white;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-top: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.acceso-rapido h3 {
+    font-size: 14px;
+    color: var(--gray-900);
+    margin-bottom: 4px;
+}
+
+.acceso-rapido p {
+    font-size: 12px;
+    color: var(--gray-500);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid var(--gray-200);
+    padding: 8px 16px;
+    text-align: center;
+    font-size: 10px;
+    color: var(--gray-500);
+    z-index: 99;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (min-width: 600px) {
+    .opciones-grid-2 {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+  /* ===== COMPONENTES DE DIAGNÓSTICO ===== */
+.diagnostico-container {
+    margin-top: 12px;
+}
+
+.diagnostico-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-left: 5px solid var(--epm-blue);
+    animation: fadeIn 0.3s ease;
+}
+
+.paso-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.paso-numero {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.paso-numero .numero {
+    background: var(--epm-blue);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.paso-numero .texto {
+    font-size: 12px;
+    color: var(--gray-500);
+    font-weight: 600;
+}
+
+.paso-total {
+    font-size: 12px;
+    color: var(--gray-500);
+    font-weight: 700;
+}
+
+.progreso-container {
+    margin-bottom: 16px;
+}
+
+.progreso-bar {
+    height: 6px;
+    background: var(--gray-200);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progreso-bar .relleno {
+    height: 100%;
+    background: linear-gradient(90deg, var(--epm-blue), var(--epm-green));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+}
+
+.pregunta {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin: 12px 0 8px;
+    line-height: 1.4;
+}
+
+.subtitulo {
+    font-size: 13px;
+    color: var(--gray-500);
+    margin-bottom: 12px;
+}
+
+.codigo-destacado {
+    background: var(--gray-900);
+    color: #68d391;
+    font-family: 'Courier New', monospace;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-align: center;
+    margin: 10px 0;
+    word-break: break-all;
+    user-select: all;
+}
+
+.info-box {
+    background: var(--gray-50);
+    border-left: 4px solid var(--epm-blue);
+    padding: 12px 14px;
+    margin: 10px 0;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--gray-700);
+    line-height: 1.6;
+}
+
+.info-box.ayuda {
+    border-left-color: var(--epm-yellow);
+    background: #fffbeb;
+}
+
+.info-box.peligro {
+    border-left-color: var(--epm-red);
+    background: #fef2f2;
+}
+
+.info-box.exito {
+    border-left-color: var(--epm-green);
+    background: #f0fdf4;
+}
+
+.info-box .titulo {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* ===== RESULTADO ===== */
+.resultado-card {
+    border-radius: 14px;
+    padding: 20px 18px;
+    border-left: 5px solid;
+    animation: fadeIn 0.4s ease;
+    margin-top: 12px;
+}
+
+.resultado-card.exitoso {
+    border-left-color: var(--epm-green);
+    background: #f0fdf4;
+}
+
+.resultado-card.fallo {
+    border-left-color: var(--epm-red);
+    background: #fef2f2;
+}
+
+.resultado-card.pendiente {
+    border-left-color: var(--epm-yellow);
+    background: #fffbeb;
+}
+
+.titulo-resultado {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--gray-900);
+}
+
+.analisis-box {
+    background: white;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.analisis-box h4 {
+    font-size: 13px;
+    color: var(--epm-blue);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.analisis-item {
+    display: flex;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.analisis-item:last-child {
+    border-bottom: none;
+}
+
+.conclusion-box {
+    background: white;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--gray-700);
+}
+
+.conclusion-box h4 {
+    font-size: 13px;
+    color: var(--epm-red);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.recomendacion-box {
+    background: white;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    border: 2px solid var(--epm-blue);
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--gray-700);
+}
+
+.recomendacion-box h4 {
+    font-size: 13px;
+    color: var(--epm-blue);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.recomendacion-box p {
+    margin: 4px 0;
+    padding-left: 8px;
+}
+
+.acciones-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.acciones-grid .btn {
+    margin: 0;
+}
+
+/* ===== BUSCADOR ===== */
+.buscador {
+    margin-bottom: 16px;
+}
+
+.buscador input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--gray-200);
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: inherit;
+    background: white;
+    transition: 0.2s;
+}
+
+.buscador input:focus {
+    outline: none;
+    border-color: var(--epm-blue);
+    box-shadow: 0 0 0 3px rgba(0,87,184,0.1);
+}
+
+.resultados-busqueda {
+    margin-top: 12px;
+}
+
+.resultado-item {
+    background: white;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    border-left: 4px solid var(--epm-blue);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.resultado-item .codigo {
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    color: var(--epm-blue);
+    font-size: 15px;
+}
+
+.resultado-item .funcion {
+    font-size: 13px;
+    color: var(--gray-700);
+    margin-top: 2px;
+}
+
+.resultado-item .uso {
+    font-size: 11px;
+    color: var(--gray-500);
+    margin-top: 4px;
+    font-style: italic;
+}
+
+.sin-resultados {
+    text-align: center;
+    padding: 24px 16px;
+    color: var(--gray-500);
+    font-size: 14px;
+}
+
+/* ===== TABLA DE CÓDIGOS ===== */
+.tabla-codigos {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.tabla-codigos table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.tabla-codigos th {
+    background: var(--epm-blue);
+    color: white;
+    padding: 12px 10px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.tabla-codigos td {
+    padding: 10px;
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: top;
+}
+
+.tabla-codigos tr:last-child td {
+    border-bottom: none;
+}
+
+.tabla-codigos tr:active {
+    background: var(--gray-50);
+}
+
+.tabla-codigos .cod-col {
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    color: var(--epm-blue);
+    white-space: nowrap;
+    width: 80px;
+}
+
+/* ===== FALLAS TÍPICAS ===== */
+.fallas-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.falla-card {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    border-left: 4px solid var(--epm-yellow);
+}
+
+.falla-card h3 {
+    font-size: 14px;
+    color: var(--gray-900);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.falla-card .frecuencia {
+    background: var(--epm-yellow);
+    color: var(--gray-900);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 700;
+    margin-left: auto;
+}
+
+.falla-card .detalle {
+    font-size: 13px;
+    color: var(--gray-700);
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.falla-card .solucion {
+    background: var(--gray-50);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--gray-700);
+    line-height: 1.6;
+}
+
+.falla-card .solucion strong {
+    color: var(--epm-green);
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* ===== ESTADÍSTICAS ===== */
+.stats-grid {
+    display: grid;
+    gap: 12px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    color: var(--gray-900);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 12px;
+    color: var(--gray-500);
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.stat-item:last-child {
+    margin-bottom: 0;
+}
+
+.stat-label {
+    flex: 1;
+    font-size: 13px;
+    color: var(--gray-700);
+}
+
+.stat-barra {
+    flex: 2;
+    height: 8px;
+    background: var(--gray-200);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.stat-barra .relleno {
+    height: 100%;
+    background: var(--epm-blue);
+    border-radius: 4px;
+}
+
+.stat-valor {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--epm-blue);
+    width: 40px;
+    text-align: right;
+}
+
+/* ===== DICCIONARIO ===== */
+.dicc-grid {
+    display: grid;
+    gap: 10px;
+}
+
+.dicc-item {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--gray-200);
+}
+
+.dicc-item .termino {
+    font-weight: 700;
+    color: var(--epm-blue);
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.dicc-item .definicion {
+    font-size: 12px;
+    color: var(--gray-700);
+    line-height: 1.6;
+}
+
+/* ===== CÓDIGOS PIN ===== */
+.pin-card {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--epm-blue);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.pin-card h4 {
+    font-size: 14px;
+    color: var(--epm-blue);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pin-card .pin-info {
+    font-size: 12px;
+    color: var(--gray-700);
+    line-height: 1.6;
+}
+
+.pin-card .pin-info strong {
+    color: var(--gray-900);
+}
+
+.pin-alerta {
+    background: #fef2f2;
+    border-left: 4px solid var(--epm-red);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--gray-700);
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+.pin-alerta strong {
+    color: var(--epm-red);
+}
+  /* ===== MEDIA PRINT ===== */
+@media print {
+    .header, .footer, .btn, .btn-volver, .acciones-grid {
+        display: none !important;
+    }
+    .pantalla {
+        display: block !important;
+    }
+}
+  
+/* ===== v4: PWA y descartes ===== */
+body{-webkit-tap-highlight-color:transparent;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+.header{padding-top:calc(14px + env(safe-area-inset-top))}
+.footer{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.btn-opcion{background:#fff;color:var(--gray-900);border:2px solid var(--gray-200);text-align:left;min-height:56px}
+.btn-opcion:active{border-color:var(--epm-blue);background:var(--gray-50)}
+.btn-outline{background:#fff;color:var(--epm-blue);border:2px solid var(--epm-blue)}
+.btn-outline:active{background:var(--gray-100)}
+.campo{display:block;font-size:13px;font-weight:600;color:var(--gray-700);margin:12px 0}
+.campo input,.campo-texto{display:block;width:100%;margin-top:6px;padding:14px;font:inherit;font-size:16px;font-weight:400;border:2px solid var(--gray-200);border-radius:12px;background:#fff;color:var(--gray-900)}
+.campo input:focus,.campo-texto:focus{outline:none;border-color:var(--epm-blue)}
+.visita-chip{font-size:12px;color:var(--gray-500);margin:0 0 10px}
+.guardado{font-size:11px;color:var(--gray-500);text-align:center;margin-top:10px}
+.foto-prev{max-width:100%;border-radius:12px;margin-top:10px}
+.btn-foto{cursor:pointer;margin-top:8px}
+.acciones-grid.tres{grid-template-columns:1fr}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--gray-900);color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;z-index:300}
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- HEADER                                                        -->
+<!-- ============================================================ -->
+<header class="header">
+    <div class="header-content">
+        <div class="header-left" onclick="irA('inicio')" style="cursor:pointer;">
+            <div class="header-logo">
+                <div class="icon">⚡</div>
+                <div>
+                    <h1>CCCSimulador</h1>
+                    <span class="subtitle">Asistente Técnico</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="btn-header" id="btn-instalar" style="display:none" onclick="instalarApp()" title="Instalar app">📲</button>
+            <button class="btn-header" onclick="irA('estadisticas')" title="Estadísticas">📊</button>
+            <button class="btn-header" onclick="irA('diccionario')" title="Diccionario">📖</button>
+        </div>
+    </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- MAIN                                                          -->
+<!-- ============================================================ -->
+<main id="contenido">
+
+<!-- ============ PANTALLA: INICIO ============ -->
+<section id="pantalla-inicio" class="pantalla activa">
+    <div class="bienvenida">
+        <h2>🔍 ¿Qué medidor necesitas diagnosticar?</h2>
+        <p>Selecciona la marca y modelo para comenzar.</p>
+    </div>
+
+    <div class="marca-grid">
+        <button class="marca-card" onclick="irA('hexing')">
+            <span class="marca-icon">⚡</span>
+            <h3>Hexing E31</h3>
+            <p>PLC / BPLC</p>
+            <span class="badge badge-recomendado">Más usado</span>
+        </button>
+
+        <button class="marca-card" onclick="irA('landis')">
+            <span class="marca-icon">📟</span>
+            <h3>Landis 21</h3>
+            <p>Cable señal</p>
+        </button>
+
+        <button class="marca-card" onclick="irA('inhemeter')">
+            <span class="marca-icon">📊</span>
+            <h3>Inhemeter E12</h3>
+            <p>Inalámbrico</p>
+        </button>
+
+        <button class="marca-card" onclick="irA('conlog')">
+            <span class="marca-icon">🔌</span>
+            <h3>Conlog A2</h3>
+            <p>Cable señal</p>
+        </button>
+
+        <button class="marca-card" onclick="irA('actaris')">
+            <span class="marca-icon">📏</span>
+            <h3>Actaris 61</h3>
+            <p>Cambio por vida útil</p>
+        </button>
+
+        <button class="marca-card" onclick="irA('excelec')">
+            <span class="marca-icon">🔋</span>
+            <h3>Excelec 125</h3>
+            <p>Inalámbrico</p>
+        </button>
+
+        <button class="marca-card" onclick="irA('nansen')">
+            <span class="marca-icon">🆕</span>
+            <h3>Nansen (25)</h3>
+            <p>BPLC</p>
+            <span class="badge badge-nuevo">Nuevo</span>
+        </button>
+
+        <button class="marca-card" onclick="irA('diccionario')">
+            <span class="marca-icon">📖</span>
+            <h3>Diccionario</h3>
+            <p>Buscar códigos y PINes</p>
+        </button>
+    </div>
+</section>
+
+<!-- ============ PANTALLA: HEXING (MENÚ) ============ -->
+<section id="pantalla-hexing" class="pantalla">
+    <button class="btn-volver" onclick="irA('inicio')">⬅ Volver</button>
+    <div class="bienvenida">
+        <h2>⚡ Hexing E31</h2>
+        <p>¿Qué tecnología tiene tu Hexing?</p>
+    </div>
+    <div class="opciones-grid-2">
+        <button class="btn btn-tecnologia" onclick="irA('hexing-plc')">
+            <span class="icono">🔌</span>
+            <span class="texto">
+                <strong>PLC</strong>
+                <small>Comunicación por cable</small>
+            </span>
+        </button>
+        <button class="btn btn-tecnologia" onclick="irA('hexing-bplc')">
+            <span class="icono">📡</span>
+            <span class="texto">
+                <strong>BPLC</strong>
+                <small>Comunicación inalámbrica</small>
+            </span>
+        </button>
+    </div>
+    <div class="opciones-menu">
+        <button class="btn btn-menu" onclick="irA('hexing-buscar')">🔍 Buscar código</button>
+        <button class="btn btn-menu" onclick="irA('hexing-tabla')">📋 Ver todos los códigos</button>
+        <button class="btn btn-menu" onclick="irA('hexing-fallas')">⚠️ Fallas típicas</button>
+    </div>
+</section>
+
+<!-- ============ PANTALLA: HEXING PLC ============ -->
+<section id="pantalla-hexing-plc" class="pantalla">
+    <button class="btn-volver" onclick="irA('hexing')">⬅ Volver</button>
+    <div id="diagnostico-hexing-plc" class="diagnostico-container" data-marca="hexing-plc"></div>
+</section>
+
+<!-- ============ PANTALLA: HEXING BPLC ============ -->
+<section id="pantalla-hexing-bplc" class="pantalla">
+    <button class="btn-volver" onclick="irA('hexing')">⬅ Volver</button>
+    <div id="diagnostico-hexing-bplc" class="diagnostico-container" data-marca="hexing-bplc"></div>
+</section>
+
+<!-- ============ PANTALLA: HEXING BUSCAR ============ -->
+<section id="pantalla-hexing-buscar" class="pantalla">
+    <button class="btn-volver" onclick="irA('hexing')">⬅ Volver</button>
+    <div class="bienvenida">
+        <h2>🔍 Buscar código</h2>
+        <p>Hexing E31</p>
+    </div>
+    <div class="buscador">
+        <input type="text" placeholder="Escribe: voltaje, corriente, recarga..." oninput="buscarCodigo('hexing', this.value)">
+    </div>
+    <div id="resultados-hexing" class="resultados-busqueda"></div>
+</section>
+
+<!-- ============ PANTALLA: HEXING TABLA ============ -->
+<section id="pantalla-hexing-tabla" class="pantalla">
+    <button class="btn-volver" onclick="irA('hexing')">⬅ Volver</button>
+    <div class="bienvenida">
+        <h2>📋 Todos los códigos</h2>
+        <p>Hexing E31</p>
+    </div>
+    <div id="tabla-hexing" class="tabla-codigos"></div>
+</section>
+
+<!-- ============ PANTALLA: HEXING FALLAS ============ -->
+<section id="pantalla-hexing-fallas" class="pantalla">
+    <button class="btn-volver" onclick="irA('hexing')">⬅ Volver</button>
+    <div class="bienvenida">
+        <h2>⚠️ Fallas típicas</h2>
+        <p>Hexing E31</p>
+    </div>
+    <div id="fallas-hexing" class="fallas-container"></div>
+</section>
+
+<!-- ============ PANTALLA: LANDIS ============ -->
+<section id="pantalla-landis" class="pantalla">
+    <button class="btn-volver" onclick="irA('inicio')">⬅ Volver</button>
+    <div class="bienvenida">
+        <h2>📟 Landis 21</h2>
+        <p>Medidor alámbrico con cable de señal</p>
+    </div>
+    <div class="opciones-menu">
+        <button class="btn btn-menu" onclick="irA('landis-diag')">🔧 Hacer diagnóstico</button>
+        <button class="btn btn-menu" onclick="irA('landis-buscar')">🔍 Buscar código</button>
+        <button class="btn btn-menu" onclick="irA('landis-tabla')">📋 Ver todos los códigos</button>
+        <button class="btn btn-menu" onclick="irA('landis-fallas')">⚠️ Fallas típicas</button>
+    </div>
+</section>
+
+<section id="pantalla-landis-diag" class="pantalla">
+    <button class="btn-volver" onclick="irA('landis')">⬅ Volver</button>
+    <div id="diagnostico-landis" class="diagnostico-container" data-marca="landis"></div>
+</section>
+
+<section id="pantalla-landis-buscar" class="pantalla">
+    <button class="btn-volver" onclick="irA('landis')">⬅ Volver</button>
+    <div class="bienvenida"><h2>🔍 Buscar código</h2><p>Landis 21</p></div>
+    <div class="buscador">
+        <input type="text" placeholder="Escribe: voltaje, corriente..." oninput="buscarCodigo('landis', this.value)">
+    </div>
+    <div id="resultados-landis" class="resultados-busqueda"></div>
+</section>
+
+<section id="pantalla-landis-tabla" class="pantalla">
+    <button class="btn-volver" onclick="irA('landis')">⬅ Volver</button>
+    <div class="bienvenida"><h2>📋 Todos los códigos</h2><p>Landis 21</p></div>
+    <div id="tabla-landis" class="tabla-codigos"></div>
+</section>
+
+<section id="pantalla-landis-fallas" class="pantalla">
+    <button class="btn-volver" onclick="irA('landis')">⬅ Volver</button>
+    <div class="bienvenida"><h2>⚠️ Fallas típicas</h2><p>Landis 21</p></div>
+    <div id="fallas-landis" class="fallas-container"></div>
+</section>
+
+<!-- ============ PANTALLA: INHEMETER ============ -->
+<section id="pantalla-inhemeter" class="pantalla">
+    <button class="btn-volver" onclick="irA('inicio')">⬅ Volver</button>
+    <div class="bienvenida">
+        <h2>📊 Inhemeter E12</h2>
+        <p>Medidor inalámbrico</p>
+    </div>
+    <div class="opciones-menu">
+        <button class="btn btn-menu" onclick="irA('inhemeter-diag')">🔧 Hacer diagnóstico</button>
+        <button class="btn btn-menu" onclick="irA('inhemeter-buscar')">🔍 Buscar código</button>
+        <button class="btn btn-menu" onclick="irA('inhemeter-tabla')">📋 Ver todos los códigos</button>
+        <button class="btn btn-menu" onclick="irA('inhemeter-fallas')">⚠️ Fallas típicas</button>
+    </div>
+</section>
+
+<section id="pantalla-inhemeter-diag" class="pantalla">
+    <button class="btn-volver" onclick="irA('inhemeter')">⬅ Volver</button>
+    <div id="diagnostico-inhemeter" class="diagnostico-container" data-marca="inhemeter"></div>
+</section>
+
+<section id="pantalla-inhemeter-buscar" class="pantalla">
+    <button class="btn-volver" onclick="irA('inhemeter')">⬅ Volver</button>
+    <div class="bienvenida"><h2>🔍 Buscar código</h2><p>Inhemeter E12</p></div>
+    <div class="buscador">
+        <input type="text" placeholder="Escribe: voltaje, corriente..." oninput="buscarCodigo('inhemeter', this.value)">
+    </div>
+    <div id="resultados-inhemeter" class="resultados-busqueda"></div>
+</section>
+
+<section id="pantalla-inhemeter-tabla" class="pantalla">
+    <button class="btn-volver" onclick="irA('inhemeter')">⬅ Volver</button>
+    <div class="bienvenida"><h2>📋 Todos los códigos</h2><p>Inhemeter E12</p></div>
+    <div id="tabla-inhemeter" class="tabla-codigos"></div>
+</section>
+
+<section id="pantalla-inhemeter-fallas" class="pantalla">
+    <button class="btn-volver" onclick="irA('inhemeter')">⬅ Volver</button>
+    <div class="bienvenida"><h2>⚠️ Fallas típicas</h2><p>Inhemeter E12</p></div>
+    <div id="fallas-inhemeter" class="fallas-container"></div>
+</section>
+
+<!-- ============ PANTALLA: CONLOG ============ -->
+<section id="pantalla-conlog" class="pantalla">
+    <button class="btn-volver" onclick="irA('inicio')">⬅ Volver</button>
+    <div class="bienvenida">
+        <h2>🔌 Conlog A2</h2>
+        <p>Medidor alámbrico</p>
+    </div>
+    <div class="opciones-menu">
+        <button class="btn btn-menu" onclick="irA('conlog-diag')">🔧 Hacer diagnóstico</button>
+        <button class="btn btn-menu" onclick="irA('conlog-buscar')">🔍 Buscar código</button>
+        <button class="btn btn-menu" onclick="irA('conlog-tabla')">📋 Ver todos los códigos</button>
+        <button class="btn btn-menu" onclick="irA('conlog-fallas')">⚠️ Fallas típicas</button>
+    </div>
+</section>
+
+<section id="pantalla-conlog-diag" class="pantalla">
+    <button class="btn-volver" onclick="irA('conlog')">⬅ Volver</button>
+    <div id="diagnostico-conlog" class="diagnostico-container" data-marca="conlog"></div>
+</section>
+
+<section id="pantalla-conlog-buscar" class="pantalla">
+    <button class="btn-volver" onclick="irA('conlog')">⬅ Volver</button>
+    <div class="bienvenida"><h2>🔍 Buscar código</h2><p>Conlog A2</p></div>
+    <div class="buscador">
+        <input type="text" placeholder="Escribe: voltaje, corriente..." oninput="buscarCodigo('conlog', this.value)">
+    </div>
+    <div id="resultados-conlog" class="resultados-busqueda"></div>
+</section>
+
+<section id="pantalla-conlog-tabla" class="pantalla">
+    <button class="btn-volver" onclick="irA('conlog')">⬅ Volver</button>
+    <div class="bienvenida"><h2>📋 Todos los códigos</h2><p>Conlog A2</p></div>
+    <div id="tabla-conlog" class="tabla-codigos"></div>
+</section>
+
+<section id="pantalla-conlog-fallas" class="pantalla">
+    <button class="btn-volver" onclick="irA('conlog')">⬅ Volver</button>
+    <div class="bienvenida"><h2>⚠️ Fallas típicas</h2><p>Conlog A2</p></div>
+    <div id="fallas-conlog" class="fallas-container"></div>
+</section>
+
+<!-- ============ PANTALLA: ACTARIS ============ -->
+<section id="pantalla-actaris" class="pantalla">
+    <button class="btn-volver" onclick="irA('inicio')">⬅ Volver</button>
+    <div class="bienvenida">
+        <h2>📏 Actaris 61</h2>
+        <p>Cambio por vida útil</p>
+    </div>
+    <div class="opciones-menu">
+        <button class="btn btn-menu" onclick="irA('actaris-diag')">🔧 Hacer diagnóstico</button>
+        <button class="btn btn-menu" onclick="irA('actaris-fallas')">⚠️ Fallas típicas</button>
+    </div>
+</section>
+
+<section id="pantalla-actaris-diag" class="pantalla">
+    <button class="btn-volver" onclick="irA('actaris')">⬅ Volver</button>
+    <div id="diagnostico-actaris" class="diagnostico-container" data-marca="actaris"></div>
+</section>
+
+<section id="pantalla-actaris-fallas" class="pantalla">
+    <button class="btn-volver" onclick="irA('actaris')">⬅ Volver</button>
+    <div class="bienvenida"><h2>⚠️ Fallas típicas</h2><p>Actaris 61</p></div>
+    <div id="fallas-actaris" class="fallas-container"></div>
+</section>
+
+<!-- ============ PANTALLA: EXCELEC ============ -->
+<section id="pantalla-excelec" class="pantalla">
+    <button class="btn-volver" onclick="irA('inicio')">⬅ Volver</button>
+    <div class="bienvenida">
+        <h2>🔋 Excelec 125</h2>
+        <p>Medidor inalámbrico</p>
+    </div>
+    <div class="opciones-menu">
+        <button class="btn btn-menu" onclick="irA('excelec-diag')">🔧 Hacer diagnóstico</button>
+        <button class="btn btn-menu" onclick="irA('excelec-buscar')">🔍 Buscar código</button>
+        <button class="btn btn-menu" onclick="irA('excelec-tabla')">📋 Ver todos los códigos</button>
+        <button class="btn btn-menu" onclick="irA('excelec-fallas')">⚠️ Fallas típicas</button>
+    </div>
+</section>
+
+<section id="pantalla-excelec-diag" class="pantalla">
+    <button class="btn-volver" onclick="irA('excelec')">⬅ Volver</button>
+    <div id="diagnostico-excelec" class="diagnostico-container" data-marca="excelec"></div>
+</section>
+
+<section id="pantalla-excelec-buscar" class="pantalla">
+    <button class="btn-volver" onclick="irA('excelec')">⬅ Volver</button>
+    <div class="bienvenida"><h2>🔍 Buscar código</h2><p>Excelec 125</p></div>
+    <div class="buscador">
+        <input type="text" placeholder="Escribe: voltaje, corriente..." oninput="buscarCodigo('excelec', this.value)">
+    </div>
+    <div id="resultados-excelec" class="resultados-busqueda"></div>
+</section>
+
+<section id="pantalla-excelec-tabla" class="pantalla">
+    <button class="btn-volver" onclick="irA('excelec')">⬅ Volver</button>
+    <div class="bienvenida"><h2>📋 Todos los códigos</h2><p>Excelec 125</p></div>
+    <div id="tabla-excelec" class="tabla-codigos"></div>
+</section>
+
+<section id="pantalla-excelec-fallas" class="pantalla">
+    <button class="btn-volver" onclick="irA('excelec')">⬅ Volver</button>
+    <div class="bienvenida"><h2>⚠️ Fallas típicas</h2><p>Excelec 125</p></div>
+    <div id="fallas-excelec" class="fallas-container"></div>
+</section>
+
+<!-- ============ PANTALLA: NANSEN ============ -->
+<section id="pantalla-nansen" class="pantalla">
+    <button class="btn-volver" onclick="irA('inicio')">⬅ Volver</button>
+    <div class="bienvenida">
+        <h2>🆕 Nansen P12G04 (25)</h2>
+        <p>Medidor BPLC - Nuevo</p>
+    </div>
+    <div class="opciones-menu">
+        <button class="btn btn-menu" onclick="irA('nansen-diag')">🔧 Hacer diagnóstico</button>
+        <button class="btn btn-menu" onclick="irA('nansen-buscar')">🔍 Buscar código</button>
+        <button class="btn btn-menu" onclick="irA('nansen-tabla')">📋 Ver todos los códigos</button>
+        <button class="btn btn-menu" onclick="irA('nansen-fallas')">⚠️ Fallas típicas</button>
+    </div>
+</section>
+
+<section id="pantalla-nansen-diag" class="pantalla">
+    <button class="btn-volver" onclick="irA('nansen')">⬅ Volver</button>
+    <div id="diagnostico-nansen" class="diagnostico-container" data-marca="nansen"></div>
+</section>
+
+<section id="pantalla-nansen-buscar" class="pantalla">
+    <button class="btn-volver" onclick="irA('nansen')">⬅ Volver</button>
+    <div class="bienvenida"><h2>🔍 Buscar código</h2><p>Nansen P12G04</p></div>
+    <div class="buscador">
+        <input type="text" placeholder="Escribe: voltaje, corriente..." oninput="buscarCodigo('nansen', this.value)">
+    </div>
+    <div id="resultados-nansen" class="resultados-busqueda"></div>
+</section>
+
+<section id="pantalla-nansen-tabla" class="pantalla">
+    <button class="btn-volver" onclick="irA('nansen')">⬅ Volver</button>
+    <div class="bienvenida"><h2>📋 Todos los códigos</h2><p>Nansen P12G04</p></div>
+    <div id="tabla-nansen" class="tabla-codigos"></div>
+</section>
+
+<section id="pantalla-nansen-fallas" class="pantalla">
+    <button class="btn-volver" onclick="irA('nansen')">⬅ Volver</button>
+    <div class="bienvenida"><h2>⚠️ Fallas típicas</h2><p>Nansen P12G04</p></div>
+    <div id="fallas-nansen" class="fallas-container"></div>
+</section>
+
+<!-- ============ PANTALLA: DICCIONARIO ============ -->
+<section id="pantalla-diccionario" class="pantalla">
+    <button class="btn-volver" onclick="irA('inicio')">⬅ Volver</button>
+    <div class="bienvenida">
+        <h2>📖 Diccionario Técnico</h2>
+        <p>Términos y códigos PIN</p>
+    </div>
+    <div id="diccionario-contenido" class="dicc-grid"></div>
+</section>
+
+<!-- ============ PANTALLA: ESTADÍSTICAS ============ -->
+<section id="pantalla-estadisticas" class="pantalla">
+    <button class="btn-volver" onclick="irA('inicio')">⬅ Volver</button>
+    <div class="bienvenida">
+        <h2>📊 Estadísticas</h2>
+        <p>Fallas comunes y soluciones</p>
+    </div>
+    <div id="estadisticas-contenido" class="stats-grid"></div>
+</section>
+
+</main>
+
+<!-- ============================================================ -->
+<!-- FOOTER                                                        -->
+<!-- ============================================================ -->
+<footer class="footer">
+    <div class="footer-content">
+        <span>CCCSimulador v4.0</span>
+        <span>Cristian Camilo Ceballos Berrío</span>
+    </div>
+</footer>
+
+<script>
+  // ============================================================
+// CCCSimulador v3.0 - JavaScript
+// Desarrollado por: Cristian Camilo Ceballos Berrío
+// ============================================================
+
+// ===== NAVEGACIÓN =====
+function irA(pantalla) {
+    // Ocultar todas las pantallas
+    document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+    
+    // Mostrar la pantalla seleccionada
+    const nuevaPantalla = document.getElementById('pantalla-' + pantalla);
+    if (nuevaPantalla) {
+        nuevaPantalla.classList.add('activa');
+        window.scrollTo(0, 0);
+    }
+    
+    // Si es un diagnóstico, iniciarlo
+    const container = document.getElementById('diagnostico-' + pantalla);
+    if (container && container.dataset.marca) {
+        iniciarDiagnostico(container.dataset.marca, container);
+    }
+    
+    // Si es tabla de códigos, cargarla
+    const tablaContainer = document.getElementById('tabla-' + pantalla);
+    if (tablaContainer) {
+        cargarTabla(pantalla, tablaContainer);
+    }
+    
+    // Si es fallas típicas, cargarlas
+    const fallasContainer = document.getElementById('fallas-' + pantalla);
+    if (fallasContainer) {
+        cargarFallas(pantalla, fallasContainer);
+    }
+    
+    // Si es diccionario
+    if (pantalla === 'diccionario') {
+        cargarDiccionario();
+    }
+    
+    // Si es estadísticas
+    if (pantalla === 'estadisticas') {
+        cargarEstadisticas();
+    }
+}
+
+// ============================================================
+// BASE DE DATOS DE DIAGNÓSTICOS
+// ============================================================
+const Diagnosticos = {
+
+    // ==========================================
+    // HEXING PLC
+    // ==========================================
+    'hexing-plc': {
+        nombre: 'Hexing PLC',
+        inicio: 'p1',
+        pasos: {
+            'p1': {
+                pregunta: '¿El teclado tiene las siglas "PLC" en la parte frontal?',
+                descripcion: 'Revisa la parte frontal del teclado.',
+                opciones: [
+                    { texto: 'Sí, tiene PLC', siguiente: 'p2' },
+                    { texto: 'No, es BPLC', siguiente: 'r_es_bplc' }
+                ],
+                ayuda: 'Los teclados PLC tienen las siglas PLC impresas en la parte frontal.'
+            },
+            'p2': {
+    pregunta: '¿La vivienda tiene energía eléctrica?',
+    descripcion: 'Verifica que los breakers estén encendidos y haya luz.',
+    opciones: [
+        { texto: 'Sí, tiene energía', siguiente: 'p3' },
+        { texto: 'No, no tiene energía', siguiente: 's1' }
+    ],
+    ayuda: 'Aunque no tenga energía, hay que hacer descartes.'
+},
+// ===== DESCARTES CUANDO NO HAY ENERGÍA =====
+'s1': {
+    pregunta: '¿Verificaste que los breakers estén encendidos?',
+    descripcion: 'Revisa la caja de breakers de la vivienda.',
+    opciones: [
+        { texto: 'Sí, están encendidos', siguiente: 's2' },
+        { texto: 'No, están apagados', siguiente: 's1_encender' }
+    ],
+    ayuda: 'Un breaker apagado es una causa común de "sin energía".'
+},
+'s1_encender': {
+    pregunta: 'Enciende los breakers y verifica si vuelve la energía.',
+    descripcion: 'Sube todos los breakers a posición ON.',
+    opciones: [
+        { texto: 'Ya los encendí, continuar', siguiente: 's2' }
+    ],
+    ayuda: 'Si después de encender los breakers vuelve la energía, el problema está resuelto.'
+},
+'s2': {
+    pregunta: '¿Verificaste el cable de poder del teclado?',
+    descripcion: 'Revisa que el cable no esté cortado, pelado o sulfatado.',
+    opciones: [
+        { texto: 'Sí, está en buen estado', siguiente: 's3' },
+        { texto: 'No, no lo he verificado', siguiente: 's2_verificar' }
+    ],
+    ayuda: 'El cable de poder es clave para la comunicación.'
+},
+'s2_verificar': {
+    pregunta: 'Verifica el cable de poder del teclado.',
+    descripcion: 'Revisa continuidad, que no esté cortado ni sulfatado.',
+    opciones: [
+        { texto: 'Ya lo verifiqué, continuar', siguiente: 's3' }
+    ],
+    ayuda: 'Si está dañado, reemplazar.'
+},
+'s3': {
+    pregunta: '¿Verificaste el estado de las pilas del teclado?',
+    descripcion: 'Mide con multímetro cada pila (mínimo 1.4V).',
+    opciones: [
+        { texto: 'Sí, están en buen estado', siguiente: 's4' },
+        { texto: 'No, no lo he verificado', siguiente: 's3_verificar' }
+    ],
+    ayuda: 'Un teclado puede encender pero no transmitir si las pilas están bajas.'
+},
+'s3_verificar': {
+    pregunta: 'Verifica las pilas del teclado.',
+    descripcion: 'Cambia las pilas por unas nuevas si están bajas.',
+    opciones: [
+        { texto: 'Ya las verifiqué, continuar', siguiente: 's4' }
+    ],
+    ayuda: 'Mínimo 1.4V por pila.'
+},
+'s4': {
+    pregunta: '¿Verificaste el tomacorriente donde conectas el teclado?',
+    descripcion: 'Prueba con otro aparato si el tomacorriente funciona.',
+    opciones: [
+        { texto: 'Sí, funciona', siguiente: 's5' },
+        { texto: 'No, no funciona', siguiente: 's4_cambiar' }
+    ],
+    ayuda: 'Puede ser que el tomacorriente específico esté malo.'
+},
+'s4_cambiar': {
+    pregunta: 'Prueba conectando el teclado en otro tomacorriente.',
+    descripcion: 'Usa un tomacorriente que sepas que funciona.',
+    opciones: [
+        { texto: 'Ya probé en otro, continuar', siguiente: 's5' }
+    ],
+    ayuda: 'Si funciona en otro tomacorriente, el problema era ese.'
+},
+'s5': {
+    pregunta: '¿Probaste conectando directo a la caja de breakers?',
+    descripcion: 'Conecta el teclado directamente a la caja de breakers o empalmes.',
+    opciones: [
+        { texto: 'Sí, ya lo probé', siguiente: 's6' },
+        { texto: 'No, no lo he hecho', siguiente: 's5_conectar' }
+    ],
+    ayuda: 'Esto elimina interferencias y verifica si el problema es la instalación interna.'
+},
+'s5_conectar': {
+    pregunta: 'Conecta el teclado directamente a la caja de breakers o empalmes.',
+    descripcion: 'Usa un cable directo o caimán.',
+    opciones: [
+        { texto: 'Ya lo conecté, continuar', siguiente: 's6' }
+    ],
+    ayuda: 'Esto te dice si el problema es la instalación interna.'
+},
+'s6': {
+    pregunta: '¿El teclado enciende y enlaza con el medidor?',
+    descripcion: 'Verifica si después de todos los descartes el teclado funciona.',
+    opciones: [
+        { texto: 'Sí, ya funciona', siguiente: 'r_exitoso' },
+        { texto: 'No, sigue sin funcionar', siguiente: 's7' }
+    ],
+    ayuda: 'Si ya funciona, el problema estaba en alguno de los descartes anteriores.'
+},
+'s7': {
+    pregunta: '¿El medidor está en fachada o en poste?',
+    descripcion: 'Verifica la ubicación del medidor.',
+    opciones: [
+        { texto: 'Está en fachada', siguiente: 'r_sin_energia_fachada' },
+        { texto: 'Está en poste', siguiente: 'r_poste_cuadrilla' }
+    ],
+    ayuda: 'Si está en fachada, revisar. Si está en poste, cuadrilla.'
+},
+            'p3': {
+                pregunta: '¿El teclado enciende al conectarlo al tomacorriente?',
+                descripcion: 'Conecta el teclado a un tomacorriente con energía.',
+                opciones: [
+                    { texto: 'Sí, enciende', siguiente: 'p4' },
+                    { texto: 'No, no enciende', siguiente: 'r_teclado_no_enciende' }
+                ],
+                ayuda: 'Si enciende, descartamos cable y baterías.'
+            },
+            'p4': {
+                pregunta: '¿Al presionar 801 rojo aparece "FAILED"?',
+                descripcion: 'Presiona la tecla 801 (roja) en el teclado.',
+                opciones: [
+                    { texto: 'Sí, aparece FAILED', siguiente: 'p5' },
+                    { texto: 'No, aparece SUCCESS o saldo', siguiente: 'r_exitoso' }
+                ],
+                ayuda: 'FAILED = no está enlazado. SUCCESS o saldo = está enlazado.'
+            },
+            'p5': {
+                pregunta: '¿Ya ingresaste el código de desenlace 1807-5773-902?',
+                descripcion: 'Este código desvincula el teclado del medidor.',
+                codigo: '1807-5773-902',
+                opciones: [
+                    { texto: 'Sí, ya lo ingresé', siguiente: 'p6' },
+                    { texto: 'No, aún no', siguiente: 'p5_instruccion' }
+                ],
+                ayuda: 'Ingresa el código para eliminar cualquier enlace anterior.'
+            },
+            'p5_instruccion': {
+                pregunta: 'Ingresa el código 1807-5773-902 y presiona ENTER.',
+                descripcion: 'Después de ingresarlo, intenta enlazar nuevamente.',
+                codigo: '1807-5773-902',
+                opciones: [
+                    { texto: 'Ya lo ingresé, continuar', siguiente: 'p6' }
+                ],
+                ayuda: 'El desenlace elimina el enlace anterior para hacer uno limpio.'
+            },
+            'p6': {
+                pregunta: '¿Intentaste enlazar con el número del medidor?',
+                descripcion: 'Ingresa el número del medidor (11 dígitos).',
+                opciones: [
+                    { texto: 'Sí, lo intenté', siguiente: 'p7' },
+                    { texto: 'No, aún no', siguiente: 'p6_instruccion' }
+                ],
+                ayuda: 'Ingresa el número del medidor para intentar el enlace.'
+            },
+            'p6_instruccion': {
+                pregunta: 'Ingresa el número del medidor (11 dígitos) y presiona ENTER.',
+                descripcion: 'Intenta enlazar con el número del medidor.',
+                opciones: [
+                    { texto: 'Ya lo intenté, continuar', siguiente: 'p7' }
+                ],
+                ayuda: 'El número del medidor está en la placa del equipo.'
+            },
+            'p7': {
+                pregunta: '¿Después del enlace, sigue apareciendo "FAILED"?',
+                descripcion: 'Observa la pantalla del teclado.',
+                opciones: [
+                    { texto: 'Sí, sigue FAILED', siguiente: 'p8' },
+                    { texto: 'No, ya funciona', siguiente: 'r_exitoso' }
+                ],
+                ayuda: 'Si ya funciona, el problema se resolvió.'
+            },
+            'p8': {
+                pregunta: '¿Probaste con un teclado auxiliar en buen estado?',
+                descripcion: 'Usa otro teclado que sepas que funciona.',
+                opciones: [
+                    { texto: 'Sí, ya lo probé', siguiente: 'p9' },
+                    { texto: 'No, aún no', siguiente: 'p8_instruccion' }
+                ],
+                ayuda: 'Ayuda a descartar que el problema sea el teclado original.'
+            },
+            'p8_instruccion': {
+                pregunta: 'Consigue un teclado auxiliar en buen estado y repite el proceso.',
+                descripcion: 'Desenlace + nuevo enlace con el teclado auxiliar.',
+                opciones: [
+                    { texto: 'Ya lo probé, continuar', siguiente: 'p9' }
+                ],
+                ayuda: 'Si el auxiliar también falla, el problema es del medidor.'
+            },
+            'p9': {
+                pregunta: '¿El teclado auxiliar también presenta "FAILED"?',
+                descripcion: 'Desenlaza y enlaza con el teclado auxiliar.',
+                opciones: [
+                    { texto: 'Sí, también FAILED', siguiente: 'p10' },
+                    { texto: 'No, el auxiliar funciona', siguiente: 'r_teclado_danado' }
+                ],
+                ayuda: 'Si el auxiliar falla, el problema es del medidor o instalación.'
+            },
+            'p10': {
+                pregunta: '¿Conectaste el teclado directamente a la caja de breakers?',
+                descripcion: 'Conecta directamente para evitar interferencias.',
+                opciones: [
+                    { texto: 'Sí, lo conecté', siguiente: 'p11' },
+                    { texto: 'No, no lo he hecho', siguiente: 'p10_instruccion' }
+                ],
+                ayuda: 'Elimina interferencias de la instalación interna.'
+            },
+            'p10_instruccion': {
+                pregunta: 'Conecta el teclado directamente a la caja de breakers o empalmes.',
+                descripcion: 'Luego realiza el desenlace y nuevo enlace.',
+                opciones: [
+                    { texto: 'Ya lo conecté, continuar', siguiente: 'p11' }
+                ],
+                ayuda: 'Esto elimina posibles interferencias de la instalación interna.'
+            },
+            'p11': {
+                pregunta: '¿El medidor está en fachada o en poste?',
+                descripcion: 'Verifica la ubicación del medidor.',
+                opciones: [
+                    { texto: 'Está en fachada', siguiente: 'r_fachada_cambiar' },
+                    { texto: 'Está en poste', siguiente: 'r_poste_cuadrilla' }
+                ],
+                ayuda: 'Fachada: se puede revisar. Poste: requiere cuadrilla.'
+            },
+
+            // RESULTADOS
+            'r_exitoso': {
+                tipo: 'exitoso',
+                diagnostico: '✅ ENLACE EXITOSO',
+                conclusion: 'El teclado logró establecer comunicación con el medidor correctamente.',
+                recomendacion: [
+                    'Presionar 801 rojo para verificar el estado del medidor.',
+                    'Si aparece 0.0: Ingresar una recarga para restaurar la energía.',
+                    'Si aparece saldo con relé abierto: Solicitar PIN de desbloqueo a base EPM e ingresarlo.',
+                    'Si después del PIN aparecen 2 pilotos encendidos: Enviar a cuadrilla de camioneta.'
+                ]
+            },
+            'r_sin_energia': {
+                tipo: 'fallo',
+                diagnostico: '🔴 SIN ENERGÍA EN LA VIVIENDA',
+                conclusion: 'La vivienda no cuenta con energía eléctrica, por lo que no es posible establecer comunicación con el medidor.',
+                recomendacion: [
+                    'Verificar que los breakers estén en posición ON.',
+                    'Revisar el cable de alimentación del medidor.',
+                    'Verificar que el tomacorriente tenga energía.',
+                    'Si persiste, derivar a cuadrilla eléctrica.'
+                ]
+            },
+            'r_teclado_no_enciende': {
+                tipo: 'fallo',
+                diagnostico: '🔴 TECLADO NO ENCIENDE',
+                conclusion: 'El teclado no enciende correctamente. Puede ser problema de baterías, cable de poder o del teclado.',
+                recomendacion: [
+                    'Verificar baterías (mínimo 1.4V cada una).',
+                    'Revisar el porta pilas (que no esté sulfatado).',
+                    'Verificar el cable de poder (continuidad).',
+                    'Probar con otro teclado si es posible.'
+                ]
+            },
+            'r_teclado_danado': {
+                tipo: 'pendiente',
+                diagnostico: '🟡 TECLADO ORIGINAL DAÑADO',
+                conclusion: 'El teclado auxiliar funciona correctamente, pero el original falla. El problema está en el teclado original.',
+                recomendacion: [
+                    'REEMPLAZAR EL TECLADO ORIGINAL por uno nuevo en buen estado.'
+                ]
+            },
+            'r_es_bplc': {
+                tipo: 'pendiente',
+                diagnostico: '🔄 ES UN MEDIDOR BPLC',
+                conclusion: 'El teclado tiene las siglas BPLC, no PLC. Debes usar el diagnóstico BPLC.',
+                recomendacion: [
+                    'Volver al menú de Hexing y seleccionar BPLC.'
+                ]
+            },
+            'r_fachada_cambiar': {
+                tipo: 'fallo',
+                diagnostico: '🔴 FALLA CONFIRMADA EN EL MEDIDOR (FACHADA)',
+                conclusion: 'Después de todos los descartes, la falla persiste. El medidor está en fachada.',
+                recomendacion: [
+                    'Verificar conexiones de borneras.',
+                    'Verificar cables de alimentación (que no estén sulfatados).',
+                    'Si persiste: REALIZAR CAMBIO DEL MEDIDOR.'
+                ]
+            },
+            'r_poste_cuadrilla': {
+                tipo: 'fallo',
+                diagnostico: '🔴 DERIVAR A CUADRILLA (POSTE)',
+                conclusion: 'El medidor está en poste. Requiere personal especializado con equipo de altura.',
+                recomendacion: [
+                    'DERIVAR A CUADRILLA ESPECIALIZADA.',
+                    'La cuadrilla deberá verificar conexiones en poste, borneras y cables.'
+                ]
+            },
+          'r_sin_energia_fachada': {
+    tipo: 'fallo',
+    diagnostico: '🔴 SIN ENERGÍA - MEDIDOR EN FACHADA',
+    conclusion: 'Después de verificar breakers, cable, pilas, tomacorriente y conexión directa, la vivienda sigue sin energía. El medidor está en fachada.',
+    recomendacion: [
+        '1. Verificar conexiones de borneras en el medidor.',
+        '2. Verificar que el medidor no esté en modo reposo (si es BPLC).',
+        '3. Verificar cables de alimentación del medidor.',
+        '4. Si después de todo la falla persiste: DERIVAR A CUADRILLA.'
+    ]
+},
+        }
+    },
+
+    // ==========================================
+    // HEXING BPLC
+    // ==========================================
+    'hexing-bplc': {
+        nombre: 'Hexing BPLC',
+        inicio: 'p1',
+        pasos: {
+            'p1': {
+                pregunta: '¿El teclado tiene las siglas "BPLC" en la parte frontal?',
+                descripcion: 'Revisa la parte frontal del teclado.',
+                opciones: [
+                    { texto: 'Sí, tiene BPLC', siguiente: 'p2' },
+                    { texto: 'No, es PLC', siguiente: 'r_es_plc' }
+                ],
+                ayuda: 'Los teclados BPLC tienen las siglas BPLC impresas.'
+            },
+            'p2': {
+    pregunta: '¿La vivienda tiene energía eléctrica?',
+    descripcion: 'Verifica que los breakers estén encendidos y haya luz.',
+    opciones: [
+        { texto: 'Sí, tiene energía', siguiente: 'p3' },
+        { texto: 'No, no tiene energía', siguiente: 's1' }
+    ],
+    ayuda: 'Aunque no tenga energía, hay que hacer descartes.'
+},
+// ===== DESCARTES CUANDO NO HAY ENERGÍA (BPLC) =====
+'s1': {
+    pregunta: '¿Verificaste que los breakers estén encendidos?',
+    descripcion: 'Revisa la caja de breakers de la vivienda.',
+    opciones: [
+        { texto: 'Sí, están encendidos', siguiente: 's2' },
+        { texto: 'No, están apagados', siguiente: 's1_encender' }
+    ],
+    ayuda: 'Un breaker apagado es una causa común de "sin energía".'
+},
+'s1_encender': {
+    pregunta: 'Enciende los breakers y verifica si vuelve la energía.',
+    descripcion: 'Sube todos los breakers a posición ON.',
+    opciones: [
+        { texto: 'Ya los encendí, continuar', siguiente: 's2' }
+    ],
+    ayuda: 'Si después de encender los breakers vuelve la energía, el problema está resuelto.'
+},
+'s2': {
+    pregunta: '¿Verificaste el cable de poder del teclado?',
+    descripcion: 'Revisa que el cable no esté cortado, pelado o sulfatado.',
+    opciones: [
+        { texto: 'Sí, está en buen estado', siguiente: 's3' },
+        { texto: 'No, no lo he verificado', siguiente: 's2_verificar' }
+    ],
+    ayuda: 'El cable de poder es clave para la comunicación.'
+},
+'s2_verificar': {
+    pregunta: 'Verifica el cable de poder del teclado.',
+    descripcion: 'Revisa continuidad, que no esté cortado ni sulfatado.',
+    opciones: [
+        { texto: 'Ya lo verifiqué, continuar', siguiente: 's3' }
+    ],
+    ayuda: 'Si está dañado, reemplazar.'
+},
+'s3': {
+    pregunta: '¿Verificaste el estado de las pilas del teclado?',
+    descripcion: 'Mide con multímetro cada pila (mínimo 1.4V).',
+    opciones: [
+        { texto: 'Sí, están en buen estado', siguiente: 's4' },
+        { texto: 'No, no lo he verificado', siguiente: 's3_verificar' }
+    ],
+    ayuda: 'Un teclado puede encender pero no transmitir si las pilas están bajas.'
+},
+'s3_verificar': {
+    pregunta: 'Verifica las pilas del teclado.',
+    descripcion: 'Cambia las pilas por unas nuevas si están bajas.',
+    opciones: [
+        { texto: 'Ya las verifiqué, continuar', siguiente: 's4' }
+    ],
+    ayuda: 'Mínimo 1.4V por pila.'
+},
+'s4': {
+    pregunta: '¿Verificaste el tomacorriente donde conectas el teclado?',
+    descripcion: 'Prueba con otro aparato si el tomacorriente funciona.',
+    opciones: [
+        { texto: 'Sí, funciona', siguiente: 's5' },
+        { texto: 'No, no funciona', siguiente: 's4_cambiar' }
+    ],
+    ayuda: 'Puede ser que el tomacorriente específico esté malo.'
+},
+'s4_cambiar': {
+    pregunta: 'Prueba conectando el teclado en otro tomacorriente.',
+    descripcion: 'Usa un tomacorriente que sepas que funciona.',
+    opciones: [
+        { texto: 'Ya probé en otro, continuar', siguiente: 's5' }
+    ],
+    ayuda: 'Si funciona en otro tomacorriente, el problema era ese.'
+},
+'s5': {
+    pregunta: '¿Probaste conectando directo a la caja de breakers?',
+    descripcion: 'Conecta el teclado directamente a la caja de breakers o empalmes.',
+    opciones: [
+        { texto: 'Sí, ya lo probé', siguiente: 's6' },
+        { texto: 'No, no lo he hecho', siguiente: 's5_conectar' }
+    ],
+    ayuda: 'Esto elimina interferencias y verifica si el problema es la instalación interna.'
+},
+'s5_conectar': {
+    pregunta: 'Conecta el teclado directamente a la caja de breakers o empalmes.',
+    descripcion: 'Usa un cable directo o caimán.',
+    opciones: [
+        { texto: 'Ya lo conecté, continuar', siguiente: 's6' }
+    ],
+    ayuda: 'Esto te dice si el problema es la instalación interna.'
+},
+'s6': {
+    pregunta: '¿El medidor entra en modo reposo?',
+    descripcion: 'El medidor BPLC entra en modo reposo después de mucho tiempo sin uso.',
+    opciones: [
+        { texto: 'Sí, parece en reposo', siguiente: 's7' },
+        { texto: 'No, responde normal', siguiente: 'r_exitoso' }
+    ],
+    ayuda: 'Si parece en reposo, hay que reiniciarlo.'
+},
+'s7': {
+    pregunta: '¿El medidor está en fachada o en poste?',
+    descripcion: 'Verifica la ubicación del medidor.',
+    opciones: [
+        { texto: 'Está en fachada', siguiente: 'r_modo_reposo_fachada' },
+        { texto: 'Está en poste', siguiente: 'r_poste_cuadrilla' }
+    ],
+    ayuda: 'Fachada: se puede reiniciar. Poste: cuadrilla.'
+},
+            'p3': {
+                pregunta: '¿El teclado enciende al conectarlo al tomacorriente?',
+                descripcion: 'Conecta el teclado a un tomacorriente con energía.',
+                opciones: [
+                    { texto: 'Sí, enciende', siguiente: 'p4' },
+                    { texto: 'No, no enciende', siguiente: 'r_teclado_no_enciende' }
+                ],
+                ayuda: 'Si no enciende, revisa baterías y cable.'
+            },
+            'p4': {
+                pregunta: '¿Al presionar 801 rojo aparece "FAILED"?',
+                descripcion: 'Presiona la tecla 801 (roja) en el teclado.',
+                opciones: [
+                    { texto: 'Sí, aparece FAILED', siguiente: 'p5' },
+                    { texto: 'No, aparece SUCCESS o saldo', siguiente: 'r_exitoso' }
+                ],
+                ayuda: 'FAILED = no está enlazado.'
+            },
+            'p5': {
+                pregunta: '¿Ya ingresaste el código de desenlace 1807-5773-902?',
+                descripcion: 'Este código desvincula el teclado del medidor.',
+                codigo: '1807-5773-902',
+                opciones: [
+                    { texto: 'Sí, ya lo ingresé', siguiente: 'p6' },
+                    { texto: 'No, aún no', siguiente: 'p5_instruccion' }
+                ],
+                ayuda: 'Ingresa el código para eliminar cualquier enlace anterior.'
+            },
+            'p5_instruccion': {
+                pregunta: 'Ingresa el código 1807-5773-902 y presiona ENTER.',
+                descripcion: 'Después de ingresarlo, intenta enlazar nuevamente.',
+                codigo: '1807-5773-902',
+                opciones: [
+                    { texto: 'Ya lo ingresé, continuar', siguiente: 'p6' }
+                ],
+                ayuda: 'El desenlace elimina el enlace anterior.'
+            },
+            'p6': {
+                pregunta: '¿Intentaste enlazar con el número del medidor?',
+                descripcion: 'Ingresa el número del medidor (11 dígitos).',
+                opciones: [
+                    { texto: 'Sí, lo intenté', siguiente: 'p7' },
+                    { texto: 'No, aún no', siguiente: 'p6_instruccion' }
+                ],
+                ayuda: 'Ingresa el número del medidor para intentar el enlace.'
+            },
+            'p6_instruccion': {
+                pregunta: 'Ingresa el número del medidor (11 dígitos) y presiona ENTER.',
+                descripcion: 'Intenta enlazar con el número del medidor.',
+                opciones: [
+                    { texto: 'Ya lo intenté, continuar', siguiente: 'p7' }
+                ],
+                ayuda: 'El número está en la placa del equipo.'
+            },
+            'p7': {
+                pregunta: '¿Después del enlace, sigue apareciendo "FAILED"?',
+                descripcion: 'Observa la pantalla del teclado.',
+                opciones: [
+                    { texto: 'Sí, sigue FAILED', siguiente: 'p8' },
+                    { texto: 'No, ya funciona', siguiente: 'r_exitoso' }
+                ],
+                ayuda: 'Si ya funciona, el problema se resolvió.'
+            },
+            'p8': {
+                pregunta: '¿Conectaste el teclado directamente a la caja de breakers?',
+                descripcion: 'Conecta directamente para evitar interferencias.',
+                opciones: [
+                    { texto: 'Sí, lo conecté', siguiente: 'p9' },
+                    { texto: 'No, no lo he hecho', siguiente: 'p8_instruccion' }
+                ],
+                ayuda: 'Elimina interferencias de la instalación interna.'
+            },
+            'p8_instruccion': {
+                pregunta: 'Conecta el teclado directamente a la caja de breakers o empalmes.',
+                descripcion: 'Luego realiza el desenlace y nuevo enlace.',
+                opciones: [
+                    { texto: 'Ya lo conecté, continuar', siguiente: 'p9' }
+                ],
+                ayuda: 'Esto elimina interferencias.'
+            },
+            'p9': {
+                pregunta: '¿El medidor está en fachada o en poste?',
+                descripcion: 'Verifica la ubicación del medidor.',
+                opciones: [
+                    { texto: 'Está en fachada', siguiente: 'r_fachada_cambiar' },
+                    { texto: 'Está en poste', siguiente: 'r_poste_cuadrilla' }
+                ],
+                ayuda: 'Fachada: se puede revisar. Poste: requiere cuadrilla.'
+            },
+
+            // RESULTADOS
+            'r_exitoso': {
+                tipo: 'exitoso',
+                diagnostico: '✅ ENLACE EXITOSO',
+                conclusion: 'El teclado logró establecer comunicación con el medidor correctamente.',
+                recomendacion: [
+                    'Presionar 801 rojo para verificar el estado del medidor.',
+                    'Si aparece 0.0: Ingresar una recarga.',
+                    'Si aparece saldo con relé abierto: Solicitar PIN de desbloqueo a base EPM.'
+                ]
+            },
+            'r_sin_energia': {
+                tipo: 'fallo',
+                diagnostico: '🔴 SIN ENERGÍA EN LA VIVIENDA',
+                conclusion: 'La vivienda no cuenta con energía eléctrica.',
+                recomendacion: [
+                    'Verificar breakers en posición ON.',
+                    'Revisar cable de alimentación del medidor.',
+                    'Verificar tomacorriente.',
+                    'Si persiste, derivar a cuadrilla eléctrica.'
+                ]
+            },
+            'r_teclado_no_enciende': {
+                tipo: 'fallo',
+                diagnostico: '🔴 TECLADO NO ENCIENDE',
+                conclusion: 'El teclado no enciende correctamente.',
+                recomendacion: [
+                    'Verificar baterías (mínimo 1.4V).',
+                    'Revisar porta pilas.',
+                    'Verificar cable de poder.',
+                    'Probar con otro teclado.'
+                ]
+            },
+            'r_es_plc': {
+                tipo: 'pendiente',
+                diagnostico: '🔄 ES UN MEDIDOR PLC',
+                conclusion: 'El teclado tiene las siglas PLC, no BPLC. Debes usar el diagnóstico PLC.',
+                recomendacion: [
+                    'Volver al menú de Hexing y seleccionar PLC.'
+                ]
+            },
+            'r_fachada_cambiar': {
+                tipo: 'fallo',
+                diagnostico: '🔴 FALLA CONFIRMADA (FACHADA)',
+                conclusion: 'Después de todos los descartes, la falla persiste. El medidor está en fachada.',
+                recomendacion: [
+                    'Verificar conexiones de borneras.',
+                    'Verificar cables (que no estén sulfatados).',
+                    'Si persiste: REALIZAR CAMBIO DEL MEDIDOR.'
+                ]
+            },
+            'r_poste_cuadrilla': {
+                tipo: 'fallo',
+                diagnostico: '🔴 DERIVAR A CUADRILLA (POSTE)',
+                conclusion: 'El medidor está en poste. Requiere personal especializado.',
+                recomendacion: [
+                    'DERIVAR A CUADRILLA ESPECIALIZADA.',
+                    'Verificar conexiones, borneras y cables.'
+                ]
+            },
+          'r_modo_reposo_fachada': {
+    tipo: 'fallo',
+    diagnostico: '🔴 MODO REPOSO - REINICIAR MEDIDOR (FACHADA)',
+    conclusion: 'El medidor BPLC está en modo reposo. El medidor entra en este estado después de mucho tiempo sin uso. Como está en fachada, se puede reiniciar manualmente.',
+    recomendacion: [
+        '1. Sacar y volver a poner la fase (reiniciar medidor).',
+        '2. Esperar 2 minutos a que el medidor reinicie.',
+        '3. Intentar enlazar con el número del medidor.',
+        '4. Si después del reinicio persiste la falla: DERIVAR A CUADRILLA.'
+    ]
+},
+        }
+    },
+
+    // ==========================================
+    // LANDIS 21 (ALÁMBRICO)
+    // ==========================================
+    'landis': {
+        nombre: 'Landis 21',
+        inicio: 'p1',
+        pasos: {
+            'p1': {
+                pregunta: '¿El display del medidor está apagado?',
+                descripcion: 'Verifica si la pantalla del medidor muestra algo.',
+                opciones: [
+                    { texto: 'Sí, está apagado', siguiente: 'p2' },
+                    { texto: 'No, muestra información', siguiente: 'p4' }
+                ],
+                ayuda: 'En Landis, el display apagado es la falla MÁS COMÚN.'
+            },
+            'p2': {
+                pregunta: '¿Verificaste el cable de señal y las conexiones?',
+                descripcion: 'Revisa el cable de comunicación entre teclado y medidor.',
+                opciones: [
+                    { texto: 'Sí, ya verifiqué', siguiente: 'p3' },
+                    { texto: 'No, aún no', siguiente: 'p2_instruccion' }
+                ],
+                ayuda: 'El cable de señal es la causa más común de display apagado.'
+            },
+            'p2_instruccion': {
+                pregunta: 'Verifica el cable de señal y las conexiones en borneras.',
+                descripcion: 'Revisa que el cable no esté cortado, sulfatado o flojo.',
+                opciones: [
+                    { texto: 'Ya verifiqué, continuar', siguiente: 'p3' }
+                ],
+                ayuda: 'Si el cable está bien, el problema puede ser el teclado o el medidor.'
+            },
+            'p3': {
+                pregunta: '¿El display sigue apagado después de verificar?',
+                descripcion: 'Revisa si la pantalla muestra algo.',
+                opciones: [
+                    { texto: 'Sí, sigue apagado', siguiente: 'r_cambiar_teclado_medidor' },
+                    { texto: 'No, ya funciona', siguiente: 'r_exitoso' }
+                ],
+                ayuda: 'Si sigue apagado, hay que descartar teclado y medidor.'
+            },
+            'p4': {
+                pregunta: '¿Aparece el error 05 en el display?',
+                descripcion: 'El error 05 indica error de comunicación.',
+                opciones: [
+                    { texto: 'Sí, aparece 05', siguiente: 'r_error_05' },
+                    { texto: 'No, aparece otro mensaje', siguiente: 'p5' }
+                ],
+                ayuda: 'El error 05 es error de comunicación en Landis.'
+            },
+            'p5': {
+                pregunta: '¿El teclado recibe el PIN correctamente?',
+                descripcion: 'Intenta ingresar un PIN de recarga.',
+                opciones: [
+                    { texto: 'Sí, recibe PIN', siguiente: 'p6' },
+                    { texto: 'No, no recibe PIN', siguiente: 'r_no_recibe_pin' }
+                ],
+                ayuda: 'Si no recibe PIN, puede estar desactualizado.'
+            },
+            'p6': {
+                pregunta: '¿Los botones del teclado están pegados?',
+                descripcion: 'Presiona varias teclas y verifica si responden bien.',
+                opciones: [
+                    { texto: 'Sí, están pegados', siguiente: 'r_botones_pegados' },
+                    { texto: 'No, funcionan bien', siguiente: 'r_exitoso' }
+                ],
+                ayuda: 'Los botones pegados son una falla típica de Landis.'
+            },
+
+            // RESULTADOS
+            'r_exitoso': {
+                tipo: 'exitoso',
+                diagnostico: '✅ MEDIDOR FUNCIONANDO',
+                conclusion: 'El medidor está operando correctamente.',
+                recomendacion: [
+                    'Verificar con 801 rojo el estado del medidor.',
+                    'Si muestra saldo con relé abierto: Solicitar PIN de desbloqueo a base EPM.',
+                    'Si no funciona, revisar conexiones.'
+                ]
+            },
+            'r_cambiar_teclado_medidor': {
+                tipo: 'fallo',
+                diagnostico: '🔴 DISPLAY APAGADO - CAMBIAR TECLADO O MEDIDOR',
+                conclusion: 'Después de verificar cable y conexiones, el display sigue apagado.',
+                recomendacion: [
+                    '1️⃣ CAMBIAR EL TECLADO primero.',
+                    '2️⃣ Si no funciona, CAMBIAR EL MEDIDOR.',
+                    'Si está en poste, DERIVAR A CUADRILLA.'
+                ]
+            },
+            'r_error_05': {
+                tipo: 'fallo',
+                diagnostico: '🔴 ERROR 05 - ERROR DE COMUNICACIÓN',
+                conclusion: 'El medidor muestra error 05, que indica error de comunicación.',
+                recomendacion: [
+                    '1️⃣ CAMBIAR EL TECLADO primero.',
+                    '2️⃣ Si no funciona, CAMBIAR EL MEDIDOR.',
+                    'Si está en poste, DERIVAR A CUADRILLA.'
+                ]
+            },
+            'r_no_recibe_pin': {
+                tipo: 'fallo',
+                diagnostico: '🔴 NO RECIBE PIN',
+                conclusion: 'El medidor no recibe PIN. Puede estar desactualizado.',
+                recomendacion: [
+                    'Verificar actualización con: # 057',
+                    'Si no funciona, CAMBIAR EL TECLADO.',
+                    'Si persiste, CAMBIAR EL MEDIDOR.'
+                ]
+            },
+            'r_botones_pegados': {
+                tipo: 'fallo',
+                diagnostico: '🔴 BOTONES PEGADOS',
+                conclusion: 'Los botones del teclado están pegados. No responden correctamente.',
+                recomendacion: [
+                    'CAMBIAR EL TECLADO por uno nuevo.',
+                    'Si después del cambio persiste, revisar el medidor.'
+                ]
+            }
+        }
+    },
+
+    // ==========================================
+    // INHEMETER E12 (INALÁMBRICO)
+    // ==========================================
+    'inhemeter': {
+        nombre: 'Inhemeter E12',
+        inicio: 'p1',
+        pasos: {
+            'p1': {
+                pregunta: '¿La vivienda tiene energía eléctrica?',
+                descripcion: 'Verifica que los breakers estén encendidos.',
+                opciones: [
+                    { texto: 'Sí, tiene energía', siguiente: 'p2' },
+                    { texto: 'No, no tiene energía', siguiente: 'r_sin_energia' }
+                ],
+                ayuda: 'Es clave saber si hay energía.'
+            },
+            'p2': {
+                pregunta: '¿El teclado enciende correctamente?',
+                descripcion: 'Presiona cualquier tecla.',
+                opciones: [
+                    { texto: 'Sí, enciende', siguiente: 'p3' },
+                    { texto: 'No, no enciende', siguiente: 'r_teclado_no_enciende' }
+                ],
+                ayuda: 'Inhemeter usa 4 pilas. Una pila mala impide el enlace.'
+            },
+            'p3': {
+                pregunta: '¿Verificaste el porta pilas?',
+                descripcion: 'Revisa si hay óxido o sulfatación.',
+                opciones: [
+                    { texto: 'Sí, está bien', siguiente: 'p4' },
+                    { texto: 'No, aún no', siguiente: 'p3_instruccion' }
+                ],
+                ayuda: 'El porta pilas de Inhemeter se oxida MUCHO.'
+            },
+            'p3_instruccion': {
+                pregunta: 'Verifica el porta pilas. Si está oxidado, límpialo o reemplázalo.',
+                descripcion: 'Revisa las 4 pilas y el porta pilas.',
+                opciones: [
+                    { texto: 'Ya verifiqué, continuar', siguiente: 'p4' }
+                ],
+                ayuda: 'El óxido impide el contacto y el enlace.'
+            },
+            'p4': {
+                pregunta: '¿Al presionar 801 rojo aparece "FAILED" o "PLC error"?',
+                descripcion: 'Presiona la tecla 801 roja.',
+                opciones: [
+                    { texto: 'Sí, aparece error', siguiente: 'p5' },
+                    { texto: 'No, funciona bien', siguiente: 'r_exitoso' }
+                ],
+                ayuda: 'El "PLC error" es un error típico de Inhemeter.'
+            },
+            'p5': {
+                pregunta: '¿Probaste con un teclado auxiliar en buen estado?',
+                descripcion: 'Usa otro teclado que sepas que funciona.',
+                opciones: [
+                    { texto: 'Sí, ya lo probé', siguiente: 'p6' },
+                    { texto: 'No, aún no', siguiente: 'p5_instruccion' }
+                ],
+                ayuda: 'Ayuda a descartar el teclado.'
+            },
+            'p5_instruccion': {
+                pregunta: 'Consigue un teclado auxiliar y repite el proceso.',
+                descripcion: 'Enlace con código 59698686 + # medidor.',
+                opciones: [
+                    { texto: 'Ya lo probé, continuar', siguiente: 'p6' }
+                ],
+                ayuda: 'El código de enlace es 59698686 + número del medidor.'
+            },
+            'p6': {
+                pregunta: '¿El teclado auxiliar también presenta error?',
+                descripcion: 'Verifica con el teclado auxiliar.',
+                opciones: [
+                    { texto: 'Sí, también falla', siguiente: 'p7' },
+                    { texto: 'No, el auxiliar funciona', siguiente: 'r_teclado_danado' }
+                ],
+                ayuda: 'Si el auxiliar funciona, el teclado original está dañado.'
+            },
+            'p7': {
+                pregunta: '¿Conectaste el teclado directamente a la caja de breakers?',
+                descripcion: 'Conecta lo más cercano a la caja de breakers.',
+                opciones: [
+                    { texto: 'Sí, lo conecté', siguiente: 'p8' },
+                    { texto: 'No, no lo he hecho', siguiente: 'p7_instruccion' }
+                ],
+                ayuda: 'Esto elimina interferencias.'
+            },
+            'p7_instruccion': {
+                pregunta: 'Conecta el teclado directamente a la caja de breakers.',
+                descripcion: 'Luego repite el proceso de enlace.',
+                opciones: [
+                    { texto: 'Ya lo conecté, continuar', siguiente: 'p8' }
+                ],
+                ayuda: 'Esto elimina posibles interferencias.'
+            },
+            'p8': {
+                pregunta: '¿El medidor está en fachada o en poste?',
+                descripcion: 'Verifica la ubicación.',
+                opciones: [
+                    { texto: 'Está en fachada', siguiente: 'r_fachada' },
+                    { texto: 'Está en poste', siguiente: 'r_poste' }
+                ],
+                ayuda: 'Fachada: revisar. Poste: cuadrilla.'
+            },
+
+            // RESULTADOS
+            'r_exitoso': {
+                tipo: 'exitoso',
+                diagnostico: '✅ MEDIDOR FUNCIONANDO',
+                conclusion: 'El medidor está operando correctamente.',
+                recomendacion: [
+                    'Presionar 801 rojo para verificar.',
+                    'Si aparece saldo con relé abierto: Solicitar PIN de desbloqueo a EPM.'
+                ]
+            },
+            'r_sin_energia': {
+                tipo: 'fallo',
+                diagnostico: '🔴 SIN ENERGÍA EN LA VIVIENDA',
+                conclusion: 'La vivienda no tiene energía eléctrica.',
+                recomendacion: [
+                    'Verificar breakers.',
+                    'Revisar cable de alimentación.',
+                    'Si persiste, derivar a cuadrilla eléctrica.'
+                ]
+            },
+            'r_teclado_no_enciende': {
+                tipo: 'fallo',
+                diagnostico: '🔴 TECLADO NO ENCIENDE',
+                conclusion: 'El teclado no enciende. Puede ser problema de pilas o porta pilas.',
+                recomendacion: [
+                    'Verificar las 4 pilas (mínimo 1.4V).',
+                    'Revisar porta pilas (se oxida mucho).',
+                    'Limpiar o reemplazar el porta pilas si está sulfatado.'
+                ]
+            },
+            'r_teclado_danado': {
+                tipo: 'pendiente',
+                diagnostico: '🟡 TECLADO ORIGINAL DAÑADO',
+                conclusion: 'El teclado auxiliar funciona, el original no.',
+                recomendacion: [
+                    'REEMPLAZAR EL TECLADO ORIGINAL.',
+                    'El teclado nuevo debe tener el mismo código de enlace.'
+                ]
+            },
+            'r_fachada': {
+                tipo: 'fallo',
+                diagnostico: '🔴 REINICIAR MEDIDOR (FACHADA)',
+                conclusion: 'Después de los descartes, la falla persiste. El medidor está en fachada.',
+                recomendacion: [
+                    'Reiniciar medidor (sacar y poner la fase).',
+                    'Verificar conexiones de borneras.',
+                    'Si persiste: CAMBIAR EL MEDIDOR.'
+                ]
+            },
+            'r_poste': {
+                tipo: 'fallo',
+                diagnostico: '🔴 DERIVAR A CUADRILLA (POSTE)',
+                conclusion: 'El medidor está en poste.',
+                recomendacion: [
+                    'DERIVAR A CUADRILLA ESPECIALIZADA.'
+                ]
+            }
+        }
+    },
+
+    // ==========================================
+    // CONLOG A2 (ALÁMBRICO)
+    // ==========================================
+    'conlog': {
+        nombre: 'Conlog A2',
+        inicio: 'p1',
+        pasos: {
+            'p1': {
+                pregunta: '¿El display del medidor está apagado?',
+                descripcion: 'Verifica si la pantalla muestra algo.',
+                opciones: [
+                    { texto: 'Sí, está apagado', siguiente: 'p2' },
+                    { texto: 'No, muestra información', siguiente: 'p3' }
+                ],
+                ayuda: 'El display apagado es la falla MÁS COMÚN en Conlog.'
+            },
+            'p2': {
+                pregunta: '¿Verificaste el cable de señal y las conexiones?',
+                descripcion: 'Revisa el cable y las borneras.',
+                opciones: [
+                    { texto: 'Sí, ya verifiqué', siguiente: 'r_cambiar_teclado_medidor' },
+                    { texto: 'No, aún no', siguiente: 'p2_instruccion' }
+                ],
+                ayuda: 'El cable de señal es causa común de display apagado.'
+            },
+            'p2_instruccion': {
+                pregunta: 'Verifica el cable de señal y las conexiones.',
+                descripcion: 'Revisa que no esté cortado, sulfatado o flojo.',
+                opciones: [
+                    { texto: 'Ya verifiqué, continuar', siguiente: 'r_cambiar_teclado_medidor' }
+                ],
+                ayuda: 'Si el cable está bien, cambiar teclado o medidor.'
+            },
+            'p3': {
+                pregunta: '¿Aparece el error E 07 en el display?',
+                descripcion: 'E 07 indica error de comunicación.',
+                opciones: [
+                    { texto: 'Sí, aparece E 07', siguiente: 'r_error_e07' },
+                    { texto: 'No, aparece otro mensaje', siguiente: 'p4' }
+                ],
+                ayuda: 'El E 07 es error de comunicación en Conlog.'
+            },
+            'p4': {
+                pregunta: '¿Aparece una llavecita inglesa en pantalla?',
+                descripcion: 'Es el símbolo de error de comunicación.',
+                opciones: [
+                    { texto: 'Sí, aparece llavecita', siguiente: 'r_error_e07' },
+                    { texto: 'No, no aparece', siguiente: 'p5' }
+                ],
+                ayuda: 'La llavecita inglesa es error de comunicación.'
+            },
+            'p5': {
+                pregunta: '¿El medidor muestra saldo negativo?',
+                descripcion: 'Verifica si el saldo es negativo.',
+                opciones: [
+                    { texto: 'Sí, saldo negativo', siguiente: 'r_saldo_negativo' },
+                    { texto: 'No, saldo normal', siguiente: 'p6' }
+                ],
+                ayuda: 'El saldo negativo es un problema común en Conlog.'
+            },
+            'p6': {
+                pregunta: '¿El teclado recibe PIN correctamente?',
+                descripcion: 'Intenta ingresar un PIN de recarga.',
+                opciones: [
+                    { texto: 'Sí, recibe PIN', siguiente: 'p7' },
+                    { texto: 'No, no recibe PIN', siguiente: 'r_no_recibe_pin' }
+                ],
+                ayuda: 'Si no recibe PIN, puede estar desactualizado.'
+            },
+            'p7': {
+                pregunta: '¿Los botones del teclado están pegados?',
+                descripcion: 'Presiona varias teclas.',
+                opciones: [
+                    { texto: 'Sí, están pegados', siguiente: 'r_botones_pegados' },
+                    { texto: 'No, funcionan bien', siguiente: 'r_exitoso' }
+                ],
+                ayuda: 'Los botones pegados son una falla típica.'
+            },
+
+            // RESULTADOS
+            'r_exitoso': {
+                tipo: 'exitoso',
+                diagnostico: '✅ MEDIDOR FUNCIONANDO',
+                conclusion: 'El medidor está operando correctamente.',
+                recomendacion: [
+                    'Presionar 080# para reiniciar el teclado.',
+                    'Verificar con 801 rojo.'
+                ]
+            },
+            'r_cambiar_teclado_medidor': {
+                tipo: 'fallo',
+                diagnostico: '🔴 DISPLAY APAGADO - CAMBIAR TECLADO O MEDIDOR',
+                conclusion: 'El display sigue apagado después de verificar cable y conexiones.',
+                recomendacion: [
+                    '1️⃣ CAMBIAR EL TECLADO primero.',
+                    '2️⃣ Si no funciona, CAMBIAR EL MEDIDOR.',
+                    'Si está en poste, DERIVAR A CUADRILLA.'
+                ]
+            },
+            'r_error_e07': {
+                tipo: 'fallo',
+                diagnostico: '🔴 ERROR E 07 - ERROR DE COMUNICACIÓN',
+                conclusion: 'El medidor muestra E 07 (o llavecita inglesa), que indica error de comunicación.',
+                recomendacion: [
+                    '1️⃣ CAMBIAR EL TECLADO primero.',
+                    '2️⃣ Si no funciona, CAMBIAR EL MEDIDOR.',
+                    'Si está en poste, DERIVAR A CUADRILLA.'
+                ]
+            },
+            'r_saldo_negativo': {
+                tipo: 'fallo',
+                diagnostico: '🔴 SALDO NEGATIVO',
+                conclusion: 'El medidor muestra saldo negativo. Los Conlog no están hechos para esto.',
+                recomendacion: [
+                    '1. Solicitar PIN de borrado de saldo a base EPM.',
+                    '2. Ingresar el PIN para borrar el saldo.',
+                    '3. Recuperar la recarga del usuario.',
+                    '4. Si está en poste y no se puede cambiar, aplicar PIN.',
+                    '5. Si hay saldo negativo: HAY QUE CAMBIARLO.'
+                ]
+            },
+            'r_no_recibe_pin': {
+                tipo: 'fallo',
+                diagnostico: '🔴 NO RECIBE PIN',
+                conclusion: 'El medidor no recibe PIN. Puede estar desactualizado.',
+                recomendacion: [
+                    'Verificar actualización (080#).',
+                    'Si no funciona, CAMBIAR EL TECLADO.',
+                    'Si persiste, CAMBIAR EL MEDIDOR.'
+                ]
+            },
+            'r_botones_pegados': {
+                tipo: 'fallo',
+                diagnostico: '🔴 BOTONES PEGADOS',
+                conclusion: 'Los botones del teclado están pegados.',
+                recomendacion: [
+                    'CAMBIAR EL TECLADO por uno nuevo.',
+                    'Si persiste, revisar el medidor.'
+                ]
+            }
+        }
+    },
+
+    // ==========================================
+    // ACTARIS 61
+    // ==========================================
+    'actaris': {
+        nombre: 'Actaris 61',
+        inicio: 'p1',
+        pasos: {
+            'p1': {
+                pregunta: '¿El medidor tiene más de 15 años de uso?',
+                descripcion: 'Verifica la fecha de instalación del medidor.',
+                opciones: [
+                    { texto: 'Sí, tiene más de 15 años', siguiente: 'r_cambio_directo' },
+                    { texto: 'No, es más reciente', siguiente: 'r_verificar_medidor' }
+                ],
+                ayuda: 'Los Actaris ya cumplieron su vida útil. Requieren cambio.'
+            },
+
+            // RESULTADOS
+            'r_cambio_directo': {
+                tipo: 'fallo',
+                diagnostico: '🔴 CAMBIO POR VIDA ÚTIL',
+                conclusion: 'El medidor Actaris 61 ya cumplió su vida útil. Requiere cambio.',
+                recomendacion: [
+                    'REALIZAR CAMBIO DEL MEDIDOR.',
+                    'Si está en poste, DERIVAR A CUADRILLA ESPECIALIZADA.'
+                ]
+            },
+            'r_verificar_medidor': {
+                tipo: 'pendiente',
+                diagnostico: '⚠️ VERIFICAR ESTADO DEL MEDIDOR',
+                conclusion: 'Aunque el medidor no tiene 15 años, es recomendable verificar su estado.',
+                recomendacion: [
+                    'Verificar si el medidor presenta fallas.',
+                    'Si presenta fallas: CAMBIAR EL MEDIDOR.',
+                    'Si funciona bien: mantener bajo observación.'
+                ]
+            }
+        }
+    },
+
+    // ==========================================
+    // EXCELEC 125 (INALÁMBRICO)
+    // ==========================================
+    'excelec': {
+        nombre: 'Excelec 125',
+        inicio: 'p1',
+        pasos: {
+            'p1': {
+                pregunta: '¿La vivienda tiene energía eléctrica?',
+                descripcion: 'Verifica que los breakers estén encendidos.',
+                opciones: [
+                    { texto: 'Sí, tiene energía', siguiente: 'p2' },
+                    { texto: 'No, no tiene energía', siguiente: 'r_sin_energia' }
+                ],
+                ayuda: 'En viviendas viejas, verificar que el teclado encienda.'
+            },
+            'p2': {
+                pregunta: '¿El teclado enciende?',
+                descripcion: 'Presiona cualquier tecla.',
+                opciones: [
+                    { texto: 'Sí, enciende', siguiente: 'p3' },
+                    { texto: 'No, no enciende', siguiente: 'r_pilas_cable' }
+                ],
+                ayuda: 'Excelec funciona con pilas. Si no enciende, revisar pilas.'
+            },
+            'p3': {
+                pregunta: '¿Aparece el símbolo de la pilita en pantalla?',
+                descripcion: 'Indica que las pilas están bajas.',
+                opciones: [
+                    { texto: 'Sí, aparece pilita', siguiente: 'r_cambiar_pilas' },
+                    { texto: 'No, no aparece', siguiente: 'p4' }
+                ],
+                ayuda: 'Si aparece pilita, hay que cambiar las pilas.'
+            },
+            'p4': {
+                pregunta: '¿Al ingresar el número del medidor + # muestra error?',
+                descripcion: 'Intenta enlazar con el número del medidor.',
+                opciones: [
+                    { texto: 'Sí, muestra coerror', siguiente: 'r_coerror' },
+                    { texto: 'No, enlaza bien', siguiente: 'p5' }
+                ],
+                ayuda: 'El "coerror" es un error de interferencia.'
+            },
+            'p5': {
+                pregunta: '¿El medidor muestra error 12?',
+                descripcion: 'Error 12 = falla de memoria.',
+                opciones: [
+                    { texto: 'Sí, muestra 12', siguiente: 'r_error_12' },
+                    { texto: 'No, funciona bien', siguiente: 'r_exitoso' }
+                ],
+                ayuda: 'Error 12 también aparece por retorno de energía.'
+            },
+
+            // RESULTADOS
+            'r_exitoso': {
+                tipo: 'exitoso',
+                diagnostico: '✅ MEDIDOR FUNCIONANDO',
+                conclusion: 'El medidor está operando correctamente.',
+                recomendacion: [
+                    'Verificar con 00# el crédito disponible.',
+                    'Verificar con 40# el voltaje.',
+                    'Verificar con 41# la corriente.'
+                ]
+            },
+            'r_sin_energia': {
+                tipo: 'fallo',
+                diagnostico: '🔴 SIN ENERGÍA EN LA VIVIENDA',
+                conclusion: 'La vivienda no tiene energía.',
+                recomendacion: [
+                    'Verificar breakers.',
+                    'En vivienda vieja, verificar el cable de poder en la plaqueta del teclado.',
+                    'Si el cable está suelto, reconectarlo.'
+                ]
+            },
+            'r_pilas_cable': {
+                tipo: 'fallo',
+                diagnostico: '🔴 TECLADO NO ENCIENDE',
+                conclusion: 'El teclado no enciende. Puede ser pilas o cable suelto.',
+                recomendacion: [
+                    'Cambiar las pilas.',
+                    'Revisar el cable de poder en la plaqueta del teclado (se suelta mucho).',
+                    'Si el cable está suelto, reconectarlo.'
+                ]
+            },
+            'r_cambiar_pilas': {
+                tipo: 'fallo',
+                diagnostico: '🔴 CAMBIAR PILAS',
+                conclusion: 'El símbolo de la pilita indica que las pilas están bajas.',
+                recomendacion: [
+                    'CAMBIAR LAS PILAS por unas nuevas.',
+                    'Verificar el porta pilas.',
+                    'Reintentar el enlace.'
+                ]
+            },
+            'r_coerror': {
+                tipo: 'fallo',
+                diagnostico: '🔴 COERROR - INTERFERENCIA',
+                conclusion: 'El "coerror" indica interferencia en la conexión.',
+                recomendacion: [
+                    '1. Conectar el teclado directamente a la caja de breakers con caimán.',
+                    '2. O lo más cercano posible.',
+                    '3. Reintentar el enlace.',
+                    '4. Si persiste, verificar el teclado auxiliar.'
+                ]
+            },
+            'r_error_12': {
+                tipo: 'fallo',
+                diagnostico: '🔴 ERROR 12 - FALLA DE MEMORIA',
+                conclusion: 'Error 12 indica falla de memoria. También puede aparecer por retorno de energía o por ingreso de energía de una extensión.',
+                recomendacion: [
+                    '1. Verificar si hay retorno de energía hacia la vivienda.',
+                    '2. Verificar si hay extensión conectando energía.',
+                    '3. Reiniciar el medidor (sacar y poner la fase).',
+                    '4. Si persiste: CAMBIAR EL MEDIDOR.'
+                ]
+            }
+        }
+    },
+
+    // ==========================================
+    // NANSEN P12G04 (MARCA 25)
+    // ==========================================
+    'nansen': {
+        nombre: 'Nansen P12G04',
+        inicio: 'p1',
+        pasos: {
+            'p1': {
+                pregunta: '¿La vivienda tiene energía eléctrica?',
+                descripcion: 'Verifica que los breakers estén encendidos.',
+                opciones: [
+                    { texto: 'Sí, tiene energía', siguiente: 'p2' },
+                    { texto: 'No, no tiene energía', siguiente: 'r_sin_energia' }
+                ],
+                ayuda: 'Medidor nuevo BPLC similar a Hexing.'
+            },
+            'p2': {
+                pregunta: '¿El teclado enciende correctamente?',
+                descripcion: 'Presiona cualquier tecla.',
+                opciones: [
+                    { texto: 'Sí, enciende', siguiente: 'p3' },
+                    { texto: 'No, no enciende', siguiente: 'r_teclado_no_enciende' }
+                ],
+                ayuda: 'Si no enciende, revisar baterías.'
+            },
+            'p3': {
+                pregunta: '¿Al presionar 009 aparece el crédito?',
+                descripcion: 'Presiona 009 para ver el crédito.',
+                opciones: [
+                    { texto: 'Sí, aparece crédito', siguiente: 'p4' },
+                    { texto: 'No, muestra error', siguiente: 'r_error' }
+                ],
+                ayuda: '009 = crédito actual en Nansen.'
+            },
+            'p4': {
+                pregunta: '¿Intentaste enlazar con el número del medidor?',
+                descripcion: 'Ingresa el número del medidor + ENTER.',
+                opciones: [
+                    { texto: 'Sí, ya lo intenté', siguiente: 'p5' },
+                    { texto: 'No, aún no', siguiente: 'p4_instruccion' }
+                ],
+                ayuda: 'Se enlaza con el número del medidor + ENTER.'
+            },
+            'p4_instruccion': {
+                pregunta: 'Ingresa el número del medidor y presiona ENTER.',
+                descripcion: 'Intenta enlazar.',
+                opciones: [
+                    { texto: 'Ya lo intenté, continuar', siguiente: 'p5' }
+                ],
+                ayuda: 'Similar a Hexing BPLC.'
+            },
+            'p5': {
+                pregunta: '¿El medidor está en fachada o en poste?',
+                descripcion: 'Verifica la ubicación.',
+                opciones: [
+                    { texto: 'Está en fachada', siguiente: 'r_fachada' },
+                    { texto: 'Está en poste', siguiente: 'r_poste' }
+                ],
+                ayuda: 'Fachada: revisar. Poste: cuadrilla.'
+            },
+
+            // RESULTADOS
+            'r_exitoso': {
+                tipo: 'exitoso',
+                diagnostico: '✅ MEDIDOR FUNCIONANDO',
+                conclusion: 'El medidor está operando correctamente.',
+                recomendacion: [
+                    'Verificar con 009 el crédito.',
+                    'Verificar con 078 el voltaje.',
+                    'Verificar con 075 la corriente.'
+                ]
+            },
+            'r_sin_energia': {
+                tipo: 'fallo',
+                diagnostico: '🔴 SIN ENERGÍA EN LA VIVIENDA',
+                conclusion: 'La vivienda no tiene energía.',
+                recomendacion: [
+                    'Verificar breakers.',
+                    'Revisar cable de alimentación del medidor.',
+                    'Si persiste, derivar a cuadrilla eléctrica.'
+                ]
+            },
+            'r_teclado_no_enciende': {
+                tipo: 'fallo',
+                diagnostico: '🔴 TECLADO NO ENCIENDE',
+                conclusion: 'El teclado no enciende.',
+                recomendacion: [
+                    'Verificar baterías.',
+                    'Revisar porta pilas.',
+                    'Probar con otro teclado.'
+                ]
+            },
+            'r_error': {
+                tipo: 'fallo',
+                diagnostico: '🔴 ERROR EN EL MEDIDOR',
+                conclusion: 'El medidor muestra un error. Como es nuevo, no hay muchas fallas típicas registradas.',
+                recomendacion: [
+                    'Verificar código de error específico.',
+                    'Contactar a soporte Nansen.',
+                    'Si está en fachada: reiniciar medidor.',
+                    'Si está en poste: derivar a cuadrilla.'
+                ]
+            },
+            'r_fachada': {
+                tipo: 'fallo',
+                diagnostico: '🔴 REVISAR MEDIDOR (FACHADA)',
+                conclusion: 'El medidor está en fachada.',
+                recomendacion: [
+                    'Reiniciar medidor (sacar y poner fase).',
+                    'Verificar conexiones.',
+                    'Si persiste: CAMBIAR EL MEDIDOR.'
+                ]
+            },
+            'r_poste': {
+                tipo: 'fallo',
+                diagnostico: '🔴 DERIVAR A CUADRILLA (POSTE)',
+                conclusion: 'El medidor está en poste.',
+                recomendacion: [
+                    'DERIVAR A CUADRILLA ESPECIALIZADA.'
+                ]
+            }
+        }
+    }
+};
+
+// ============================================================
+// FUNCIÓN: INICIAR DIAGNÓSTICO
+// ============================================================
+let diagnosticoActual = { marca:'', paso:'', respuestas:[], historial:[], visita:{}, notas:'', foto:null, registroId:null };
+const KEY_PROG = 'cccsimulador_progreso';
+const KEY_HIST = 'cccsimulador_historial';
+
+function esc(t){ return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function sinHtml(t){ return String(t==null?'':t).replace(/<[^>]*>/g,''); }
+function aviso(msg){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),2200); }
+
+// ----- Progreso guardado -----
+function guardarProgreso(){ try{ const d=diagnosticoActual; localStorage.setItem(KEY_PROG, JSON.stringify({ t:Date.now(), d:{marca:d.marca,paso:d.paso,respuestas:d.respuestas,historial:d.historial,visita:d.visita} })); }catch(e){} }
+function leerProgreso(){ try{ return JSON.parse(localStorage.getItem(KEY_PROG)||'null'); }catch(e){ return null; } }
+function borrarProgreso(){ try{ localStorage.removeItem(KEY_PROG); }catch(e){} }
+function textoVisita(v){ v=v||{}; return [v.medidor?'Medidor '+v.medidor:'', v.ref||''].filter(Boolean).join(' · '); }
+
+// ----- Historial -----
+function leerHistorial(){ try{ return JSON.parse(localStorage.getItem(KEY_HIST)||'[]'); }catch(e){ return []; } }
+function escribirHistorial(lista){ try{ localStorage.setItem(KEY_HIST, JSON.stringify(lista.slice(-300))); }catch(e){} }
+function guardarDiagnostico(marca, r){
+    const d=diagnosticoActual, id=Date.now(), lista=leerHistorial();
+    lista.push({ id, fecha:new Date().toISOString(), marca, resultado:sinHtml(r.diagnostico), tipo:r.tipo||'desconocido', visita:d.visita, pasos:d.respuestas.length, notas:'' });
+    escribirHistorial(lista); return id;
+}
+function actualizarRegistro(id, cambios){ const lista=leerHistorial(), x=lista.find(r=>r.id===id); if(x){ Object.assign(x,cambios); escribirHistorial(lista); } }
+function eliminarRegistro(id){ escribirHistorial(leerHistorial().filter(r=>r.id!==id)); }
+
+// ----- Inicio del diagnóstico -----
+function iniciarDiagnostico(marca, container, nuevo) {
+    if (!Diagnosticos[marca]) { container.innerHTML = '<div class="info-box">Diagnóstico no disponible</div>'; return; }
+    const p = leerProgreso();
+    if (!nuevo && p && p.d.marca===marca && p.d.historial.length>0 && Diagnosticos[marca].pasos[p.d.paso]) {
+        container.innerHTML = `
+        <div class="diagnostico-card">
+            <div class="pregunta">Tienes un diagnóstico sin terminar</div>
+            <p class="subtitulo">${esc(textoVisita(p.d.visita)||'Sin datos de visita')} · ${p.d.historial.length} pasos · ${new Date(p.t).toLocaleString('es-CO')}</p>
+            <div class="opciones-menu">
+                <button class="btn btn-success" onclick="reanudar('${marca}','${container.id}')">▶ Continuar donde iba</button>
+                <button class="btn btn-outline" onclick="formVisita('${marca}','${container.id}')">🔄 Empezar de nuevo</button>
+            </div>
+        </div>`;
+        return;
+    }
+    formVisita(marca, container.id);
+}
+function formVisita(marca, cid){
+    document.getElementById(cid).innerHTML = `
+    <div class="diagnostico-card">
+        <div class="pregunta">Datos de la visita</div>
+        <p class="subtitulo">Opcional. Aparecen en el resumen para el acta.</p>
+        <label class="campo">Número de medidor<input id="v-medidor" type="text" autocomplete="off"></label>
+        <label class="campo">Cuenta o dirección<input id="v-ref" type="text" autocomplete="off"></label>
+        <div class="opciones-menu">
+            <button class="btn" onclick="comenzar('${marca}','${cid}')">Comenzar descartes</button>
+            <button class="btn btn-outline" onclick="comenzar('${marca}','${cid}',true)">Omitir datos</button>
+        </div>
+    </div>`;
+}
+function comenzar(marca, cid, omitir){
+    const val = id => omitir ? '' : (document.getElementById(id).value||'').trim();
+    diagnosticoActual = { marca, paso:Diagnosticos[marca].inicio, respuestas:[], historial:[], visita:{medidor:val('v-medidor'), ref:val('v-ref')}, notas:'', foto:null, registroId:null };
+    mostrarPaso(document.getElementById(cid));
+}
+function reanudar(marca, cid){
+    const p = leerProgreso();
+    diagnosticoActual = Object.assign({notas:'',foto:null,registroId:null}, p.d);
+    mostrarPaso(document.getElementById(cid));
+}
+
+// ----- Pasos -----
+function mostrarPaso(container) {
+    const diagnostico = Diagnosticos[diagnosticoActual.marca];
+    const paso = diagnostico.pasos[diagnosticoActual.paso];
+    if (!container) container = document.getElementById('diagnostico-' + diagnosticoActual.marca);
+    if (paso.tipo) { mostrarResultado(paso, container); return; }
+    guardarProgreso();
+    const n = diagnosticoActual.historial.length + 1;
+    const vt = textoVisita(diagnosticoActual.visita);
+    container.innerHTML = `
+        <div class="diagnostico-card">
+            <div class="paso-header">
+                <div class="paso-numero"><span class="numero">${n}</span><span class="texto">Paso ${n}</span></div>
+            </div>
+            ${vt ? `<p class="visita-chip">${esc(vt)}</p>` : ''}
+            <div class="pregunta">${paso.pregunta}</div>
+            ${paso.descripcion ? `<p class="subtitulo">${paso.descripcion}</p>` : ''}
+            ${paso.codigo ? `<div class="codigo-destacado">${paso.codigo}</div>` : ''}
+            ${paso.ayuda ? `<div class="info-box ayuda"><span class="titulo">💡 ${paso.ayuda}</span></div>` : ''}
+            <div class="opciones-menu">
+                ${paso.opciones.map((op,i)=>`<button class="btn btn-opcion" onclick="responderPaso(${i}, '${container.id}')">${op.texto}</button>`).join('')}
+                ${n>1 ? `<button class="btn btn-outline" onclick="pasoAnterior('${container.id}')">⬅ Paso anterior</button>` : ''}
+            </div>
+            <p class="guardado">Tu avance se guarda solo.</p>
+        </div>`;
+    window.scrollTo(0,0);
+}
+function responderPaso(indice, containerId) {
+    const d = diagnosticoActual, paso = Diagnosticos[d.marca].pasos[d.paso], op = paso.opciones[indice];
+    d.respuestas.push({ pregunta:paso.pregunta, respuesta:op.texto });
+    d.historial.push(d.paso);
+    d.paso = op.siguiente;
+    mostrarPaso(document.getElementById(containerId));
+}
+function pasoAnterior(cid){
+    const d = diagnosticoActual; if(!d.historial.length) return;
+    if(d.registroId){ eliminarRegistro(d.registroId); d.registroId=null; }
+    d.paso = d.historial.pop(); d.respuestas.pop();
+    mostrarPaso(document.getElementById(cid));
+}
+
+// ----- Resultado -----
+function mostrarResultado(resultado, container) {
+    const d = diagnosticoActual, cid = container.id, vt = textoVisita(d.visita);
+    if(!d.registroId) d.registroId = guardarDiagnostico(d.marca, resultado);
+    borrarProgreso();
+    container.innerHTML = `
+        <div class="resultado-card ${resultado.tipo}">
+            <div class="titulo-resultado">${resultado.diagnostico}</div>
+            ${vt ? `<p class="visita-chip">${esc(vt)}</p>` : ''}
+            <div class="analisis-box">
+                <h4>📋 Descartes realizados</h4>
+                ${d.respuestas.map((r,i)=>`
+                    <div class="analisis-item"><span>${i+1}.</span><div>
+                        <div style="color:#64748b;font-size:11px;">${r.pregunta}</div>
+                        <div style="font-weight:600;">${r.respuesta}</div>
+                    </div></div>`).join('')}
+            </div>
+            <div class="conclusion-box"><h4>📋 Conclusión</h4><p>${resultado.conclusion}</p></div>
+            <div class="recomendacion-box"><h4>🔧 Acción recomendada</h4>${resultado.recomendacion.map(p=>`<p>${p}</p>`).join('')}</div>
+            <div class="analisis-box">
+                <h4>📝 Notas de la visita</h4>
+                <textarea class="campo-texto" rows="3" placeholder="Observaciones, estado de sellos, etc." oninput="guardarNotas(this.value)">${esc(d.notas)}</textarea>
+                <label class="btn btn-outline btn-foto">📷 Adjuntar foto<input type="file" accept="image/*" capture="environment" hidden onchange="cargarFoto(this)"></label>
+                <div id="r-foto"></div>
+            </div>
+            <div class="acciones-grid">
+                <button class="btn btn-success" onclick="compartirResumen()">📤 Compartir</button>
+                <button class="btn btn-outline" onclick="copiarResumen()">📋 Copiar</button>
+            </div>
+            <div class="acciones-grid">
+                <button class="btn btn-outline" onclick="pasoAnterior('${cid}')">⬅ Corregir último paso</button>
+                <button class="btn btn-primary" onclick="iniciarDiagnostico('${d.marca}', document.getElementById('${cid}'), true)">🔄 Nuevo</button>
+            </div>
+            <div class="acciones-grid tres"><button class="btn btn-outline" onclick="irA('inicio')">🏠 Inicio</button></div>
+        </div>`;
+    window.scrollTo(0,0);
+}
+function guardarNotas(v){ diagnosticoActual.notas=v; if(diagnosticoActual.registroId) actualizarRegistro(diagnosticoActual.registroId,{notas:v}); }
+function cargarFoto(inp){
+    const f=inp.files[0]; if(!f) return;
+    const url=URL.createObjectURL(f), img=new Image();
+    img.onload=()=>{
+        const s=Math.min(1,1280/Math.max(img.width,img.height)), cv=document.createElement('canvas');
+        cv.width=Math.round(img.width*s); cv.height=Math.round(img.height*s);
+        cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+        cv.toBlob(b=>{
+            diagnosticoActual.foto=new File([b],'evidencia.jpg',{type:'image/jpeg'});
+            document.getElementById('r-foto').innerHTML='<img class="foto-prev" src="'+URL.createObjectURL(b)+'">';
+            URL.revokeObjectURL(url);
+        },'image/jpeg',0.8);
+    };
+    img.src=url;
+}
+function resumenTexto(){
+    const d=diagnosticoActual, r=Diagnosticos[d.marca].pasos[d.paso], v=d.visita||{};
+    let t='CCCSimulador - '+Diagnosticos[d.marca].nombre+'\n'+new Date().toLocaleString('es-CO')+'\n';
+    if(v.medidor) t+='Medidor: '+v.medidor+'\n';
+    if(v.ref) t+='Cuenta/dirección: '+v.ref+'\n';
+    t+='\nDESCARTES:\n'+d.respuestas.map((x,i)=>(i+1)+'. '+sinHtml(x.pregunta)+' → '+sinHtml(x.respuesta)).join('\n');
+    t+='\n\nDIAGNÓSTICO: '+sinHtml(r.diagnostico)+'\nCONCLUSIÓN: '+sinHtml(r.conclusion)+'\nACCIÓN:\n'+r.recomendacion.map(p=>'- '+sinHtml(p)).join('\n');
+    if(d.notas) t+='\n\nNOTAS: '+d.notas;
+    return t;
+}
+async function compartirResumen(){
+    const t=resumenTexto(), d=diagnosticoActual;
+    try{
+        const data={title:'Diagnóstico CCCSimulador', text:t};
+        if(d.foto && navigator.canShare && navigator.canShare({files:[d.foto]})) data.files=[d.foto];
+        if(navigator.share){ await navigator.share(data); return; }
+    }catch(e){ if(e.name==='AbortError') return; }
+    window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+}
+async function copiarResumen(){
+    const t=resumenTexto();
+    try{ await navigator.clipboard.writeText(t); }
+    catch(e){ const a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
+    aviso('Resumen copiado');
+}
+function exportarHistorial(){
+    const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+    const txt=x=>(x&&typeof x==='object')?sinHtml(x.diagnostico):x;
+    const filas=[['fecha','medidor','marca','cuenta_direccion','resultado','tipo','pasos','notas']].concat(
+        leerHistorial().map(x=>[x.fecha,(x.visita||{}).medidor,x.marca,(x.visita||{}).ref,txt(x.resultado),x.tipo,x.pasos,x.notas]));
+    const f=new File(['\ufeff'+filas.map(r=>r.map(q).join(';')).join('\n')],'cccsimulador_historial.csv',{type:'text/csv'});
+    if(navigator.canShare && navigator.canShare({files:[f]})){ navigator.share({files:[f],title:'Historial CCCSimulador'}).catch(()=>{}); return; }
+    const a=document.createElement('a'); a.href=URL.createObjectURL(f); a.download=f.name; a.click();
+}
+// ----- Instalación y modo sin conexión -----
+let eventoInstalar=null;
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); eventoInstalar=e; const b=document.getElementById('btn-instalar'); if(b) b.style.display=''; });
+window.addEventListener('appinstalled',()=>{ const b=document.getElementById('btn-instalar'); if(b) b.style.display='none'; });
+function instalarApp(){ if(!eventoInstalar) return; eventoInstalar.prompt(); eventoInstalar.userChoice.finally(()=>{ eventoInstalar=null; document.getElementById('btn-instalar').style.display='none'; }); }
+if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{})); }
+
+// ============================================================
+// BASE DE DATOS DE CÓDIGOS POR MEDIDOR
+// ============================================================
+const CodigosMedidores = {
+    'hexing': {
+        nombre: 'Hexing E31',
+        codigos: [
+            { codigo: '802', funcion: 'Fecha actual', uso: 'Ver fecha del medidor' },
+            { codigo: '803', funcion: 'Hora actual', uso: 'Ver hora del medidor' },
+            { codigo: '804', funcion: 'Serie del medidor', uso: 'Identificar el medidor' },
+            { codigo: '806', funcion: 'Motivo última desconexión relé', uso: 'Saber por qué se desconectó' },
+            { codigo: '808', funcion: 'Potencia instantánea', uso: 'Ver consumo actual' },
+            { codigo: '812', funcion: 'Cancelar alarma sonora', uso: 'Silenciar alarma' },
+            { codigo: '813', funcion: 'Energía consumida último día', uso: 'Ver consumo del día' },
+            { codigo: '814', funcion: 'Energía consumida último mes', uso: 'Ver consumo del mes' },
+            { codigo: '815', funcion: 'Fecha última recarga', uso: 'Cliente dice que no llegó recarga' },
+            { codigo: '816', funcion: 'Hora última recarga', uso: 'Ver hora de recarga' },
+            { codigo: '817', funcion: 'Monto última recarga', uso: 'Ver cuánto recargó' },
+            { codigo: '819', funcion: 'Número de apagones', uso: 'Ver cortes de energía' },
+            { codigo: '830-839', funcion: 'Últimos PINes ingresados', uso: 'Verificar recargas recientes' },
+            { codigo: '865', funcion: 'Detección apertura tapa bornes', uso: 'Activar detección' },
+            { codigo: '870', funcion: 'Voltaje actual', uso: 'Ver voltaje de línea' },
+            { codigo: '873', funcion: 'Verificar actualización', uso: 'Saber si está actualizado' },
+            { codigo: '874', funcion: 'Corriente actual', uso: 'Ver corriente' },
+            { codigo: '0000-0000-0001-5099-7584', funcion: 'Prueba de relé', uso: 'Cambiar estado del relé' },
+            { codigo: '0000-0000-0001-6777-4880', funcion: 'Prueba HMI', uso: 'Probar pantalla, LED, zumbador' },
+            { codigo: '0000-0000-0022-8172-8512', funcion: 'Estado de fraude', uso: 'Verificar manipulación' },
+            { codigo: '1807-5773-902', funcion: 'Desenlace de teclado', uso: 'Desvincular teclado del medidor' }
+        ]
+    },
+    'landis': {
+        nombre: 'Landis 21',
+        codigos: [
+            { codigo: '# 057', funcion: 'Verificar actualización', uso: 'Saber si está actualizado' },
+            { codigo: 'i 000', funcion: 'Número centrales de serie', uso: 'Identificar el medidor' },
+            { codigo: 'i 001', funcion: 'Potencia instantánea', uso: 'Ver consumo actual' },
+            { codigo: 'i 007', funcion: 'Consumo actual 24 horas', uso: 'Ver consumo del día' },
+            { codigo: 'i 009', funcion: 'Consumo actual 30 días', uso: 'Ver consumo del mes' },
+            { codigo: 'i 012', funcion: 'Límite de crédito bajo', uso: 'Ver umbral de alarma' },
+            { codigo: 'i 013', funcion: 'Límite de crédito alto', uso: 'Ver umbral máximo' },
+            { codigo: 'i 014', funcion: 'Límite de corte por sobrecarga', uso: 'Ver umbral de corte' },
+            { codigo: 'i 024', funcion: 'Primero y último dígito de serie', uso: 'Identificar medidor' },
+            { codigo: 'i 025', funcion: 'Serie del medidor deslizante', uso: 'Ver serie completa' },
+            { codigo: 'i 031', funcion: 'Estado actual del medidor', uso: 'Ver estado de funciones' },
+            { codigo: 'i 050', funcion: 'Contador de corte de suministro', uso: 'Ver cortes' },
+            { codigo: 'i 054', funcion: 'Fecha del último PIN ingresado', uso: 'Verificar recarga' },
+            { codigo: 'i 056', funcion: 'kW del último PIN', uso: 'Ver monto de recarga' },
+            { codigo: 'i 058', funcion: 'Índice de tarifa', uso: 'Ver tarifa' }
+        ]
+    },
+    'inhemeter': {
+        nombre: 'Inhemeter E12',
+        codigos: [
+            { codigo: '000', funcion: 'Serie del medidor (2 pantallazos)', uso: 'Identificar el medidor' },
+            { codigo: '001', funcion: 'Consumo en mes actual', uso: 'Ver consumo del mes' },
+            { codigo: '002', funcion: 'Consumo total', uso: 'Ver consumo acumulado' },
+            { codigo: '004', funcion: 'Tensión', uso: 'Ver voltaje' },
+            { codigo: '005', funcion: 'Corriente', uso: 'Ver corriente' },
+            { codigo: '006', funcion: 'Potencia activa', uso: 'Ver potencia' },
+            { codigo: '007', funcion: 'Fecha (Año-mes-día)', uso: 'Ver fecha' },
+            { codigo: '008', funcion: 'Tiempo (hora-min-seg)', uso: 'Ver hora' },
+            { codigo: '009', funcion: 'Demanda máxima', uso: 'Ver pico de consumo' },
+            { codigo: '010', funcion: 'Fecha de demanda máxima', uso: 'Ver cuándo fue el pico' },
+            { codigo: '011', funcion: 'Tiempo de demanda máxima', uso: 'Ver hora del pico' },
+            { codigo: '012', funcion: 'Tiempo de energía disponible', uso: 'Ver cuánto dura el crédito' },
+            { codigo: '013', funcion: 'Palabra de estado de fallo', uso: 'Ver fallas' },
+            { codigo: '014', funcion: 'Palabra de estado de medidor', uso: 'Ver estado' },
+            { codigo: '019', funcion: 'Intervalo de alarma', uso: 'Ver intervalo' },
+            { codigo: '020', funcion: 'Retardo recuperación sobrecarga', uso: 'Ver retardo' },
+            { codigo: '024-035', funcion: 'Consumo meses pasados', uso: 'Ver histórico hasta 12 meses' },
+            { codigo: '048', funcion: 'Veces de recarga', uso: 'Ver cuántas recargas' },
+            { codigo: '049-058', funcion: 'Información últimas recargas', uso: 'Ver historial de recargas' },
+            { codigo: '059', funcion: 'Veces de introducción de PIN', uso: 'Ver cuántos PINes' },
+            { codigo: '060-063', funcion: 'PIN introducido la última vez', uso: 'Verificar última recarga' },
+            { codigo: '064', funcion: 'Veces de tapa abierta', uso: 'Ver manipulación' },
+            { codigo: '065-069', funcion: 'Fecha/Tiempo apertura tapa bornes', uso: 'Ver cuándo se abrió' },
+            { codigo: '070', funcion: 'Veces de falla de tensión', uso: 'Ver cortes' },
+            { codigo: '071-075', funcion: 'Fecha/Tiempo falla de tensión', uso: 'Ver cuándo fue' },
+            { codigo: '081', funcion: 'Consumo de día actual', uso: 'Ver consumo del día' },
+            { codigo: '082-088', funcion: 'Consumo del último día', uso: 'Ver histórico diario' },
+            { codigo: '089', funcion: 'Potencia aparente', uso: 'Ver potencia' },
+            { codigo: '090', funcion: 'Veces desconexión por sobrecarga', uso: 'Ver sobrecargas' },
+            { codigo: '091', funcion: 'Umbral de carga mínima', uso: 'Ver umbral' },
+            { codigo: '092', funcion: 'Frecuencia de red', uso: 'Ver frecuencia' },
+            { codigo: '093', funcion: 'Factor de potencia', uso: 'Ver factor' },
+            { codigo: '094', funcion: 'Modo prepago/pospago', uso: 'Ver modo' },
+            { codigo: '095', funcion: 'Motivo última desconexión relé', uso: 'Ver por qué se desconectó' },
+            { codigo: '099', funcion: 'Consulta pantalla completa LCD', uso: 'Ver todo el LCD' },
+            { codigo: '181', funcion: 'Temperatura interior medidor', uso: 'Ver temperatura' },
+            { codigo: '185', funcion: 'Umbral desconexión sobretensión', uso: 'Ver umbral' },
+            { codigo: '186', funcion: 'Umbral desconexión bajo voltaje', uso: 'Ver umbral' },
+            { codigo: '187', funcion: 'Umbral sobrecorriente', uso: 'Ver umbral' },
+            { codigo: '188', funcion: 'Umbral sobretemperatura', uso: 'Ver umbral' },
+            { codigo: '780', funcion: 'Verificar actualización', uso: 'Saber si está actualizado' },
+            { codigo: '59698686', funcion: 'Código de enlace', uso: 'Enlazar con: 59698686 + # medidor' }
+        ]
+    },
+    'conlog': {
+        nombre: 'Conlog A2',
+        codigos: [
+            { codigo: '00#', funcion: 'Crédito disponible en kWh', uso: 'Ver crédito' },
+            { codigo: '01#', funcion: 'Consumo total a la fecha', uso: 'Ver consumo acumulado' },
+            { codigo: '02#', funcion: 'Límite de carga máxima', uso: 'Ver límite' },
+            { codigo: '03#', funcion: 'Nivel de crédito bajo', uso: 'Ver umbral de alarma' },
+            { codigo: '04#', funcion: 'Crédito de emergencia', uso: 'Ver crédito emergencia' },
+            { codigo: '05#', funcion: 'Recarga máxima permitida', uso: 'Ver máximo de recarga' },
+            { codigo: '06#', funcion: 'Total recargado hasta la fecha', uso: 'Ver total recargado' },
+            { codigo: '07#', funcion: 'Cantidad de PINes entrados', uso: 'Ver cuántos PINes' },
+            { codigo: '08#', funcion: 'Cantidad de fallas de la red', uso: 'Ver fallas' },
+            { codigo: '16#', funcion: 'Serial del medidor (11 dígitos)', uso: 'Identificar medidor' },
+            { codigo: '17#', funcion: 'Días estimados que durará el crédito', uso: 'Ver duración' },
+            { codigo: '20#', funcion: 'Número del PIN de la última recarga', uso: 'Cliente dice que no llegó' },
+            { codigo: '30#', funcion: 'Cantidad de kWh de la última recarga', uso: 'Ver cuánto recargó' },
+            { codigo: '40#', funcion: 'Voltaje actual (V)', uso: 'Ver voltaje' },
+            { codigo: '41#', funcion: 'Corriente actual (A)', uso: 'Ver corriente' },
+            { codigo: '42#', funcion: 'Potencia instantánea (W)', uso: 'Ver potencia' },
+            { codigo: '61#', funcion: 'Potencia activa actual (kW)', uso: 'Ver potencia' },
+            { codigo: '71#', funcion: 'Modo del medidor', uso: 'Ver prepago/pospago' },
+            { codigo: '72#', funcion: 'Eventos de tamper', uso: 'Ver manipulación' },
+            { codigo: '73#', funcion: 'Motivo de desconexión', uso: 'Ver por qué se desconectó' },
+            { codigo: '080#', funcion: 'Reiniciar teclado', uso: 'Cuando el teclado está encendido' },
+            { codigo: '111#', funcion: 'Habilitar alarma crédito bajo', uso: 'Activar alarma' },
+            { codigo: '112#', funcion: 'Deshabilitar alarma crédito bajo', uso: 'Desactivar alarma' },
+            { codigo: '333#', funcion: 'Activa por 5 min códigos 62, 63 y 64', uso: 'Diagnóstico' },
+            { codigo: '62#', funcion: 'Diagnóstico total', uso: 'Diagnóstico completo' },
+            { codigo: '63#', funcion: 'Diagnóstico del relé', uso: 'Probar relé' },
+            { codigo: '64#', funcion: 'Diagnóstico del display', uso: 'Probar display' }
+        ]
+    },
+    'excelec': {
+        nombre: 'Excelec 125',
+        codigos: [
+            { codigo: '00#', funcion: 'Crédito disponible en kWh', uso: 'Ver crédito' },
+            { codigo: '01#', funcion: 'Consumo total a la fecha', uso: 'Ver consumo' },
+            { codigo: '02#', funcion: 'Límite de carga máxima', uso: 'Ver límite' },
+            { codigo: '03#', funcion: 'Nivel de crédito bajo', uso: 'Ver umbral' },
+            { codigo: '04#', funcion: 'Crédito de emergencia permitido', uso: 'Ver crédito emergencia' },
+            { codigo: '05#', funcion: 'Recarga máxima permitida en kWh', uso: 'Ver máximo' },
+            { codigo: '06#', funcion: 'Total recargado hasta la fecha', uso: 'Ver total' },
+            { codigo: '07#', funcion: 'Cantidad de PINes entrados', uso: 'Ver PINes' },
+            { codigo: '08#', funcion: 'Cantidad de fallas de la red', uso: 'Ver fallas' },
+            { codigo: '12#', funcion: 'Verificar actualización', uso: 'Saber si está actualizado' },
+            { codigo: '16#', funcion: 'Serial del medidor (11 dígitos)', uso: 'Identificar medidor' },
+            { codigo: '17#', funcion: 'Días estimados que durará el crédito', uso: 'Ver duración' },
+            { codigo: '20#', funcion: 'Número del PIN de la última recarga', uso: 'Cliente dice que no llegó' },
+            { codigo: '30#', funcion: 'Cantidad de kWh de la última recarga', uso: 'Ver cuánto recargó' },
+            { codigo: '40#', funcion: 'Voltaje actual (V)', uso: 'Ver voltaje' },
+            { codigo: '41#', funcion: 'Corriente actual (A)', uso: 'Ver corriente' },
+            { codigo: '42#', funcion: 'Potencia instantánea (W)', uso: 'Ver potencia' },
+            { codigo: '61#', funcion: 'Potencia activa actual (kW)', uso: 'Ver potencia' },
+            { codigo: '62#', funcion: 'Diagnóstico total', uso: 'Diagnóstico completo' },
+            { codigo: '63#', funcion: 'Diagnóstico del relé', uso: 'Probar relé' },
+            { codigo: '64#', funcion: 'Diagnóstico del display', uso: 'Probar display' },
+            { codigo: '71#', funcion: 'Modo del medidor', uso: 'Ver prepago/pospago' },
+            { codigo: '72#', funcion: 'Eventos de tamper', uso: 'Ver manipulación' },
+            { codigo: '111#', funcion: 'Habilitar alarma crédito bajo', uso: 'Activar alarma' },
+            { codigo: '112#', funcion: 'Deshabilitar alarma crédito bajo', uso: 'Desactivar alarma' },
+            { codigo: '333#', funcion: 'Activa por 5 min códigos 62, 63 y 64', uso: 'Diagnóstico' },
+            { codigo: '12#', funcion: 'ERROR: Falla de sistema', uso: 'Memoria o relé' },
+            { codigo: '13#', funcion: 'ERROR: Tamper', uso: 'Apertura, magnético o potencia inversa' }
+        ]
+    },
+    'nansen': {
+        nombre: 'Nansen P12G04',
+        codigos: [
+            { codigo: '000', funcion: 'Prueba completa STS', uso: 'Diagnóstico completo' },
+            { codigo: '002', funcion: 'Prueba completa pantalla STS', uso: 'Probar pantalla' },
+            { codigo: '004', funcion: 'Energía activa total importada', uso: 'Ver consumo total' },
+            { codigo: '005', funcion: 'Versión de la clave', uso: 'Ver versión' },
+            { codigo: '006', funcion: 'Índice de tarifa', uso: 'Ver tarifa' },
+            { codigo: '007', funcion: 'Umbral de potencia máxima', uso: 'Ver umbral' },
+            { codigo: '008', funcion: 'Estado del medidor', uso: 'Ver estado' },
+            { codigo: '009', funcion: 'Crédito actual', uso: 'Ver crédito' },
+            { codigo: '030', funcion: 'Número SGC', uso: 'Ver número' },
+            { codigo: '032', funcion: 'Energía total recargada', uso: 'Ver total recargado' },
+            { codigo: '035', funcion: 'Total recargado en moneda', uso: 'Ver monto total' },
+            { codigo: '040', funcion: 'Límite de sobregiro', uso: 'Ver límite' },
+            { codigo: '045', funcion: 'Cancelar alarma sonora', uso: 'Silenciar' },
+            { codigo: '046', funcion: 'Acceder a verificación de tapas', uso: 'Ver manipulación' },
+            { codigo: '048', funcion: 'Sobregiro de emergencia', uso: 'Ver sobregiro' },
+            { codigo: '050', funcion: 'Potencia instantánea total', uso: 'Ver potencia' },
+            { codigo: '051', funcion: 'Factor de potencia total', uso: 'Ver factor' },
+            { codigo: '052', funcion: 'Precio de la tarifa actual', uso: 'Ver precio' },
+            { codigo: '070', funcion: 'Fecha actual', uso: 'Ver fecha' },
+            { codigo: '071', funcion: 'Hora actual', uso: 'Ver hora' },
+            { codigo: '072', funcion: 'Motivo del control del relé', uso: 'Ver por qué se desconectó' },
+            { codigo: '074', funcion: 'Número de cortes de energía', uso: 'Ver cortes' },
+            { codigo: '075', funcion: 'Corriente en línea(s) de fase', uso: 'Ver corriente' },
+            { codigo: '076', funcion: 'Corriente en el neutro', uso: 'Ver corriente neutro' },
+            { codigo: '078', funcion: 'Voltaje', uso: 'Ver voltaje' },
+            { codigo: '092', funcion: 'Veces que se retiró la tapa del terminal', uso: 'Ver manipulación' },
+            { codigo: '100', funcion: 'Número del medidor', uso: 'Identificar medidor' },
+            { codigo: '200', funcion: 'Fecha de la última recarga', uso: 'Cliente dice que no llegó' },
+            { codigo: '201', funcion: 'Hora de la última recarga', uso: 'Ver hora' },
+            { codigo: '202', funcion: 'Valor de la última recarga', uso: 'Ver monto' },
+            { codigo: '203-279', funcion: 'Tokens de recargas anteriores', uso: 'Ver historial de recargas' },
+            { codigo: '404', funcion: 'Energía activa importada del último día', uso: 'Ver consumo día' },
+            { codigo: '435-440', funcion: 'Energía importada meses anteriores', uso: 'Ver histórico' },
+            { codigo: '448', funcion: 'Energía activa importada del mes actual', uso: 'Ver consumo mes' },
+            { codigo: '449', funcion: 'Código de anulación', uso: 'Write off' },
+            { codigo: '450', funcion: 'Energía activa total exportada', uso: 'Ver exportación' },
+            { codigo: '451', funcion: 'Consumo/costo promedio diario', uso: 'Ver promedio' }
+        ]
+    },
+    'actaris': {
+        nombre: 'Actaris 61',
+        codigos: [
+            { codigo: '—', funcion: 'Cambio por vida útil', uso: 'El medidor ya cumplió su vida útil' }
+        ]
+    }
+};
+
+// ============================================================
+// FUNCIÓN: BUSCAR CÓDIGO
+// ============================================================
+function buscarCodigo(marca, texto) {
+    const container = document.getElementById('resultados-' + marca);
+    if (!container) return;
+    
+    if (!texto || texto.trim().length < 2) {
+        container.innerHTML = '';
+        return;
+    }
+    
+    const busqueda = texto.toLowerCase().trim();
+    const medidor = CodigosMedidores[marca];
+    
+    if (!medidor) {
+        container.innerHTML = '<div class="sin-resultados">Medidor no encontrado</div>';
+        return;
+    }
+    
+    const resultados = medidor.codigos.filter(c => 
+        c.codigo.toLowerCase().includes(busqueda) ||
+        c.funcion.toLowerCase().includes(busqueda) ||
+        c.uso.toLowerCase().includes(busqueda)
+    );
+    
+    if (resultados.length === 0) {
+        container.innerHTML = '<div class="sin-resultados">🔍 No se encontraron resultados para "' + texto + '"</div>';
+        return;
+    }
+    
+    container.innerHTML = resultados.map(r => `
+        <div class="resultado-item">
+            <div class="codigo">${r.codigo}</div>
+            <div class="funcion">${r.funcion}</div>
+            ${r.uso ? `<div class="uso">💡 ${r.uso}</div>` : ''}
+        </div>
+    `).join('');
+}
+
+// ============================================================
+// FUNCIÓN: CARGAR TABLA DE CÓDIGOS
+// ============================================================
+function cargarTabla(marca, container) {
+    const medidor = CodigosMedidores[marca];
+    if (!medidor) {
+        container.innerHTML = '<div class="sin-resultados">Medidor no encontrado</div>';
+        return;
+    }
+    
+    container.innerHTML = `
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Función</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${medidor.codigos.map(c => `
+                    <tr>
+                        <td class="cod-col">${c.codigo}</td>
+                        <td>
+                            <strong>${c.funcion}</strong>
+                            ${c.uso ? `<br><small style="color:#64748b;font-size:11px;">💡 ${c.uso}</small>` : ''}
+                        </td>
+                    </tr>
+                `).join('')}
+            </tbody>
+        </table>
+    `;
+}
+
+// ============================================================
+// BASE DE DATOS DE FALLAS TÍPICAS
+// ============================================================
+const FallasTipicas = {
+    'hexing': [
+        {
+            titulo: 'FAILED - Falla de comunicación',
+            frecuencia: 'Muy común',
+            detalle: 'El teclado no logra enlazarse con el medidor. Puede ser por interferencia, desenlace, o falla del medidor.',
+            solucion: 'Realizar desenlace (1807-5773-902) + nuevo enlace. Probar con teclado auxiliar. Si persiste, conectar a caja de breakers.'
+        },
+        {
+            titulo: 'Modo reposo (solo BPLC)',
+            frecuencia: 'Común',
+            detalle: 'El medidor BPLC entra en modo reposo después de mucho tiempo sin uso. No responde al teclado.',
+            solucion: 'Reiniciar medidor sacando y poniendo la fase. Si está en poste, derivar a cuadrilla.'
+        },
+        {
+            titulo: 'No recibe PIN',
+            frecuencia: 'Ocasional',
+            detalle: 'El medidor no acepta los PINes de recarga.',
+            solucion: 'Verificar actualización con 873. Si no funciona, verificar teclado.'
+        }
+    ],
+    'landis': [
+        {
+            titulo: 'Display apagado',
+            frecuencia: 'Muy común',
+            detalle: 'La pantalla del medidor no muestra nada. Es la falla MÁS COMÚN en Landis.',
+            solucion: 'Verificar cable de señal y conexiones. Si persiste, CAMBIAR EL TECLADO. Si no funciona, CAMBIAR EL MEDIDOR.'
+        },
+        {
+            titulo: 'Error 05 - Error de comunicación',
+            frecuencia: 'Común',
+            detalle: 'El medidor muestra error 05, que indica error de comunicación.',
+            solucion: 'CAMBIAR EL TECLADO primero. Si no funciona, CAMBIAR EL MEDIDOR.'
+        },
+        {
+            titulo: 'Botones pegados',
+            frecuencia: 'Ocasional',
+            detalle: 'Los botones del teclado no responden correctamente.',
+            solucion: 'CAMBIAR EL TECLADO por uno nuevo.'
+        },
+        {
+            titulo: 'Muestra saldo pero no da energía',
+            frecuencia: 'Común',
+            detalle: 'El medidor muestra saldo pero el relé no cierra.',
+            solucion: 'Solicitar PIN de reinicio en base EPM. Recuperar recarga e ingresar PIN de desbloqueo. Ingresar PIN de prueba y verificar.'
+        },
+        {
+            titulo: 'No recibe PIN',
+            frecuencia: 'Ocasional',
+            detalle: 'El medidor no acepta los PINes de recarga.',
+            solucion: 'Verificar actualización con # 057.'
+        }
+    ],
+    'inhemeter': [
+        {
+            titulo: 'Porta pilas oxidado',
+            frecuencia: 'Muy común',
+            detalle: 'El porta pilas se oxida mucho por humedad. Una pila mala impide el enlace.',
+            solucion: 'Limpiar o reemplazar el porta pilas. Cambiar las 4 pilas.'
+        },
+        {
+            titulo: 'PLC error',
+            frecuencia: 'Común',
+            detalle: 'Error de comunicación entre teclado y medidor.',
+            solucion: 'Verificar teclado auxiliar. Reiniciar medidor. Si persiste, derivar a cuadrilla.'
+        },
+        {
+            titulo: 'No enlaza',
+            frecuencia: 'Común',
+            detalle: 'El teclado no logra enlazarse con el medidor.',
+            solucion: 'Verificar las 4 pilas (mínimo 1.4V). Verificar porta pilas. Conectar directo a caja de breakers.'
+        }
+    ],
+    'conlog': [
+        {
+            titulo: 'Display apagado',
+            frecuencia: 'Muy común',
+            detalle: 'La pantalla del medidor no muestra nada. Es la falla MÁS COMÚN en Conlog.',
+            solucion: 'Verificar cable de señal y conexiones. Si persiste, CAMBIAR EL TECLADO. Si no funciona, CAMBIAR EL MEDIDOR.'
+        },
+        {
+            titulo: 'Error E 07 - Error de comunicación',
+            frecuencia: 'Común',
+            detalle: 'El medidor muestra E 07 (o llavecita inglesa), que indica error de comunicación.',
+            solucion: 'CAMBIAR EL TECLADO primero. Si no funciona, CAMBIAR EL MEDIDOR.'
+        },
+        {
+            titulo: 'Saldo negativo',
+            frecuencia: 'Común',
+            detalle: 'Los Conlog no están hechos para saldo negativo. Cobran deuda y dejan el saldo negativo.',
+            solucion: 'Solicitar PIN de borrado de saldo a EPM. Ingresar PIN. Recuperar recarga. Si está en poste y no se puede cambiar, aplicar PIN. Si hay saldo negativo: HAY QUE CAMBIARLO.'
+        },
+        {
+            titulo: 'Botones pegados',
+            frecuencia: 'Ocasional',
+            detalle: 'Los botones del teclado no responden.',
+            solucion: 'CAMBIAR EL TECLADO.'
+        },
+        {
+            titulo: 'No recibe PIN',
+            frecuencia: 'Ocasional',
+            detalle: 'El medidor no acepta PINes.',
+            solucion: 'Verificar con 080# para reiniciar teclado. Si persiste, verificar actualización.'
+        }
+    ],
+    'actaris': [
+        {
+            titulo: 'Vida útil cumplida',
+            frecuencia: 'Siempre',
+            detalle: 'Los Actaris 61 ya cumplieron su vida útil. Requieren cambio.',
+            solucion: 'REALIZAR CAMBIO DEL MEDIDOR. Si está en poste, derivar a cuadrilla.'
+        }
+    ],
+    'excelec': [
+        {
+            titulo: 'Coerror',
+            frecuencia: 'Muy común',
+            detalle: 'Error de comunicación por interferencia en el enlace.',
+            solucion: 'Conectar directamente a la caja de breakers con caimán. O lo más cercano posible. Reintentar enlace.'
+        },
+        {
+            titulo: 'Pilas bajas',
+            frecuencia: 'Muy común',
+            detalle: 'El teclado muestra el símbolo de la pilita. No enciende o no enlaza.',
+            solucion: 'CAMBIAR LAS PILAS por unas nuevas. Verificar porta pilas.'
+        },
+        {
+            titulo: 'Error 12 - Falla de memoria',
+            frecuencia: 'Común',
+            detalle: 'Error de memoria. También aparece por retorno de energía o ingreso de energía de una extensión.',
+            solucion: 'Verificar si hay retorno de energía. Verificar extensiones. Reiniciar medidor. Si persiste: CAMBIAR EL MEDIDOR.'
+        },
+        {
+            titulo: 'Cable suelto en plaqueta',
+            frecuencia: 'Común',
+            detalle: 'En viviendas viejas, el cable de poder se suelta de la plaqueta electrónica del teclado.',
+            solucion: 'Revisar el cable de poder en la plaqueta. Reconectar si está suelto.'
+        }
+    ],
+    'nansen': [
+        {
+            titulo: 'Medidor nuevo',
+            frecuencia: 'Por definir',
+            detalle: 'Medidor Nansen P12G04 es muy nuevo. No hay fallas típicas registradas todavía.',
+            solucion: 'Aplicar descartes similares a Hexing BPLC. Registrar fallas nuevas cuando aparezcan.'
+        }
+    ]
+};
+
+// ============================================================
+// FUNCIÓN: CARGAR FALLAS TÍPICAS
+// ============================================================
+function cargarFallas(marca, container) {
+    const fallas = FallasTipicas[marca];
+    if (!fallas) {
+        container.innerHTML = '<div class="sin-resultados">Fallas no disponibles</div>';
+        return;
+    }
+    
+    container.innerHTML = fallas.map(f => `
+        <div class="falla-card">
+            <h3>
+                ${f.titulo}
+                <span class="frecuencia">${f.frecuencia}</span>
+            </h3>
+            <div class="detalle">${f.detalle}</div>
+            <div class="solucion">
+                <strong>✅ Solución:</strong>
+                ${f.solucion}
+            </div>
+        </div>
+    `).join('');
+}
+
+// ============================================================
+// FUNCIÓN: CARGAR DICCIONARIO
+// ============================================================
+function cargarDiccionario() {
+    const container = document.getElementById('diccionario-contenido');
+    if (!container) return;
+    
+    const pines = [
+        {
+            titulo: '🔓 PIN de Desbloqueo',
+            info: 'Se usa cuando el relé está abierto por falla, desconexión, sobrecarga, etc. Cierra el relé y restaura la energía.',
+            cuando: 'Medidor con saldo pero relé abierto',
+            como: 'Solicitar a base de sistemas EPM'
+        },
+        {
+            titulo: '🔬 PIN de Prueba',
+            info: 'Da 1 kW para verificar el funcionamiento del medidor y teclado. Útil cuando no hay recargas o números borrosos.',
+            cuando: 'No hay recargas o números borrosos',
+            como: 'Solicitar a base de sistemas EPM'
+        },
+        {
+            titulo: '🗑️ PIN de Borrado de Saldo',
+            info: 'Borra el saldo y deja el medidor en 00. Se usa para reparaciones de acometida, intervenir pases, o medidores con saldo negativo.',
+            cuando: 'Reparaciones o saldo negativo',
+            como: 'Solicitar a base de sistemas EPM'
+        },
+        {
+            titulo: '🔄 PIN de Reinicio',
+            info: 'Reinicia el medidor bloqueado. Se usa en Conlog o cualquier medidor que requiera reinicio.',
+            cuando: 'Medidor bloqueado',
+            como: 'Solicitar a base de sistemas EPM'
+        }
+    ];
+    
+    const terminos = [
+        { termino: 'FAILED', definicion: 'Error de comunicación entre teclado y medidor.' },
+        { termino: 'PLC', definicion: 'Comunicación por cable de poder (Power Line Communication).' },
+        { termino: 'BPLC', definicion: 'Comunicación inalámbrica (Broadband Power Line Communication).' },
+        { termino: 'Desenlace', definicion: 'Desvincular teclado del medidor con código 1807-5773-902.' },
+        { termino: 'Enlace', definicion: 'Vincular teclado con medidor usando el número del medidor.' },
+        { termino: 'Relé', definicion: 'Interruptor interno del medidor que corta o permite el paso de energía.' },
+        { termino: '801 rojo', definicion: 'Tecla de prueba para verificar estado del medidor.' },
+        { termino: 'Borneras', definicion: 'Conexiones de los cables en el medidor.' },
+        { termino: 'Sulfatado', definicion: 'Cables o conexiones con óxido o corrosión.' },
+        { termino: 'Modo reposo', definicion: 'Estado de ahorro de energía del medidor BPLC.' },
+        { termino: 'OBIS', definicion: 'Código que identifica valores en el medidor (crédito, consumo, etc.).' },
+        { termino: 'Tamper', definicion: 'Manipulación del medidor (apertura, magnético, potencia inversa).' }
+    ];
+    
+    container.innerHTML = `
+        <div class="info-box" style="grid-column: 1/-1;">
+            <span class="titulo">⚠️ IMPORTANTE - Códigos PIN</span>
+            Los PINes de desbloqueo, prueba, borrado de saldo y reinicio son generados por la base de sistemas de EPM. 
+            Contactar al personal de programación para obtenerlos.
+        </div>
+        
+        ${pines.map(p => `
+            <div class="pin-card">
+                <h4>${p.titulo}</h4>
+                <div class="pin-info">
+                    <p>${p.info}</p>
+                    <p><strong>Cuándo usar:</strong> ${p.cuando}</p>
+                    <p><strong>Cómo obtener:</strong> ${p.como}</p>
+                </div>
+            </div>
+        `).join('')}
+        
+        <div class="info-box" style="grid-column: 1/-1;margin-top:16px;">
+            <span class="titulo">📖 Diccionario de términos</span>
+        </div>
+        
+        ${terminos.map(t => `
+            <div class="dicc-item">
+                <div class="termino">${t.termino}</div>
+                <div class="definicion">${t.definicion}</div>
+            </div>
+        `).join('')}
+    `;
+}
+
+// ============================================================
+// ESTADÍSTICAS - ALMACENAMIENTO LOCAL
+// ============================================================
+// ============================================================
+// FUNCIÓN: CARGAR ESTADÍSTICAS
+// ============================================================
+function cargarEstadisticas() {
+    const container = document.getElementById('estadisticas-contenido');
+    if (!container) return;
+    
+    let historial = [];
+    try {
+        historial = JSON.parse(localStorage.getItem('cccsimulador_historial') || '[]');
+    } catch (e) {
+        historial = [];
+    }
+    
+    const totalDiagnosticos = historial.length;
+    
+    // Contar por marca
+    const porMarca = {};
+    historial.forEach(h => {
+        porMarca[h.marca] = (porMarca[h.marca] || 0) + 1;
+    });
+    
+    // Contar por tipo
+    const porTipo = {
+        'exitoso': 0,
+        'fallo': 0,
+        'pendiente': 0
+    };
+    historial.forEach(h => {
+        if (porTipo[h.tipo] !== undefined) porTipo[h.tipo]++;
+    });
+    
+    container.innerHTML = `
+        <div class="stat-card">
+            <h3>📊 Resumen general</h3>
+            <p style="font-size:32px;font-weight:800;color:var(--epm-blue);text-align:center;">${totalDiagnosticos}</p>
+            <p style="text-align:center;color:var(--gray-500);font-size:13px;">Diagnósticos realizados</p>
+        </div>
+        
+        <div class="stat-card">
+            <h3>✅ Resultados</h3>
+            <div class="stat-item">
+                <span class="stat-label">🟢 Exitosos</span>
+                <div class="stat-barra"><div class="relleno" style="width:${totalDiagnosticos ? (porTipo.exitoso/totalDiagnosticos*100) : 0}%;background:var(--epm-green);"></div></div>
+                <span class="stat-valor">${porTipo.exitoso}</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">🔴 Fallos</span>
+                <div class="stat-barra"><div class="relleno" style="width:${totalDiagnosticos ? (porTipo.fallo/totalDiagnosticos*100) : 0}%;background:var(--epm-red);"></div></div>
+                <span class="stat-valor">${porTipo.fallo}</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">🟡 Pendientes</span>
+                <div class="stat-barra"><div class="relleno" style="width:${totalDiagnosticos ? (porTipo.pendiente/totalDiagnosticos*100) : 0}%;background:var(--epm-yellow);"></div></div>
+                <span class="stat-valor">${porTipo.pendiente}</span>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <h3>📱 Por medidor</h3>
+            ${Object.keys(porMarca).length === 0 ? '<p style="color:var(--gray-500);text-align:center;font-size:13px;">No hay datos aún</p>' : ''}
+            ${Object.entries(porMarca).map(([marca, count]) => `
+                <div class="stat-item">
+                    <span class="stat-label">${marca}</span>
+                    <div class="stat-barra"><div class="relleno" style="width:${totalDiagnosticos ? (count/totalDiagnosticos*100) : 0}%;"></div></div>
+                    <span class="stat-valor">${count}</span>
+                </div>
+            `).join('')}
+        </div>
+        
+        ${totalDiagnosticos > 0 ? `
+            <div class="stat-card">
+                <h3>📅 Historial reciente</h3>
+                ${historial.slice(-10).reverse().map(h => `
+                    <div style="padding:8px 0;border-bottom:1px solid var(--gray-100);font-size:12px;">
+                        <strong>${esc(h.marca)}</strong>${h.visita && h.visita.medidor ? ' · medidor '+esc(h.visita.medidor) : ''} - ${esc(h.resultado && typeof h.resultado==='object' ? sinHtml(h.resultado.diagnostico) : (h.resultado||'Sin resultado'))}${h.notas ? '<br><em>'+esc(h.notas)+'</em>' : ''}
+                        <br><small style="color:var(--gray-500);">${new Date(h.fecha).toLocaleString('es-CO')}</small>
+                    </div>
+                `).join('')}
+            </div>
+            
+            <button class="btn btn-outline" onclick="exportarHistorial()" style="margin-top:12px;">📤 Exportar historial (CSV)</button>
+            <button class="btn btn-outline" onclick="borrarHistorial()" style="margin-top:12px;">
+                🗑️ Borrar historial
+            </button>
+        ` : ''}
+    `;
+}
+
+function borrarHistorial() {
+    if (confirm('¿Borrar todo el historial de diagnósticos?')) {
+        localStorage.removeItem('cccsimulador_historial');
+        cargarEstadisticas();
+    }
+}
+
+// ============================================================
+// INICIALIZACIÓN
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+    // Mostrar pantalla de inicio
+    irA('inicio');
+    console.log('✅ CCCSimulador v3.0 cargado correctamente');
+});
+
+</script>
+</body>
+</html>
